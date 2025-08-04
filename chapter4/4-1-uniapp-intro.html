@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniApp 基础入门 - 第1节：UniApp 简介与环境搭建</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav>
+        <h2>UniApp 基础入门</h2>
+        <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="#intro" class="active">4.1 UniApp 简介</a></li>
+            <li><a href="#install">4.2 环境搭建</a></li>
+            <li><a href="#project">4.3 项目创建</a></li>
+            <li><a href="#structure">4.4 项目结构</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <div class="container">
+            <header>
+                <h1>UniApp 基础入门</h1>
+                <p>学习跨平台开发的最佳选择，一次编写，多端运行</p>
+            </header>
+
+            <section id="intro" class="card">
+                <h2>什么是 UniApp？</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>UniApp 核心特点</h3>
+                        <div class="demo-section">
+                            <h4>🎯 跨平台能力</h4>
+                            <p>一套代码，同时支持：</p>
+                            <ul>
+                                <li>微信小程序</li>
+                                <li>支付宝小程序</li>
+                                <li>百度小程序</li>
+                                <li>QQ小程序</li>
+                                <li>H5网页</li>
+                                <li>App (iOS/Android)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>⚡ 开发效率</h4>
+                            <p>基于 Vue.js 语法，学习成本低</p>
+                            <p>丰富的组件库和 API</p>
+                            <p>热更新开发体验</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>UniApp vs 原生开发对比</h4>
+                        <pre><code>// 传统原生开发
+// iOS: Swift/Objective-C
+// Android: Java/Kotlin
+// 小程序：各自语法
+
+// UniApp 统一开发
+&lt;template&gt;
+  &lt;view class="container"&gt;
+    &lt;text&gt;{{ message }}&lt;/text&gt;
+    &lt;button @tap="handleClick"&gt;点击我&lt;/button&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  data() {
+    return {
+      message: 'Hello UniApp!'
+    }
+  },
+  methods: {
+    handleClick() {
+      uni.showToast({
+        title: '点击成功',
+        icon: 'success'
+      })
+    }
+  }
+}
+&lt;/script&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="tag-info">
+                    <h4>为什么选择 UniApp？</h4>
+                    <ul>
+                        <li><strong>技术栈统一：</strong>基于 Vue.js，前端开发者易于上手</li>
+                        <li><strong>生态丰富：</strong>插件市场 1000+ 插件，满足各种需求</li>
+                        <li><strong>性能优秀：</strong>原生渲染，接近原生应用的体验</li>
+                        <li><strong>开发成本低：</strong>相比原生开发，节省 50%+ 开发成本</li>
+                        <li><strong>社区活跃：</strong>500万+ 开发者社区，问题易解决</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="install" class="card">
+                <h2>环境搭建</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>开发工具准备</h3>
+                        
+                        <div class="demo-section">
+                            <h4>1. 安装 HBuilderX</h4>
+                            <p>HBuilderX 是 UniApp 官方推荐的开发工具</p>
+                            <button onclick="window.open('https://www.dcloud.io/hbuilderx.html', '_blank')" 
+                                    style="background: var(--primary); color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">
+                                下载 HBuilderX
+                            </button>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>2. 安装微信开发者工具</h4>
+                            <p>用于小程序预览和调试</p>
+                            <button onclick="window.open('https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html', '_blank')" 
+                                    style="background: #07c160; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">
+                                下载微信开发者工具
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>环境验证</h4>
+                        <pre><code># 验证 Node.js 安装
+node --version
+
+# 验证 npm 安装
+npm --version
+
+# 验证 HBuilderX CLI (可选)
+# 在 HBuilderX 安装目录下
+./cli --version</code></pre>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 提示：</strong> 如果你已经熟悉 VS Code，也可以使用 VS Code + uni-app 插件进行开发，但 HBuilderX 提供了更好的集成体验。
+                </div>
+            </section>
+
+            <section id="project" class="card">
+                <h2>创建第一个 UniApp 项目</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>使用 HBuilderX 创建项目</h3>
+                        
+                        <div class="demo-section">
+                            <h4>步骤 1：打开 HBuilderX</h4>
+                            <p>点击菜单：文件 → 新建 → 项目</p>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>步骤 2：选择项目类型</h4>
+                            <p>选择：uni-app → 默认模板</p>
+                            <p>输入项目名称：hello-uniapp</p>
+                            <p>选择项目保存位置</p>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>步骤 3：运行项目</h4>
+                            <p>点击工具栏的运行按钮</p>
+                            <p>选择：运行到浏览器</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>项目创建命令行方式（可选）</h4>
+                        <pre><code># 使用 vue-cli 创建（需要全局安装）
+npm install -g @vue/cli
+vue create -p dcloudio/uni-preset-vue my-project
+
+# 或者直接使用 degit
+degit dcloudio/uni-template-vue my-project
+cd my-project
+npm install</code></pre>
+                    </div>
+                </div>
+
+                <div class="practice">
+                    <h3>🎯 动手练习</h3>
+                    <ol>
+                        <li>下载并安装 HBuilderX</li>
+                        <li>创建名为 "hello-uniapp" 的新项目</li>
+                        <li>运行项目到浏览器，查看效果</li>
+                        <li>修改首页文字，体验热更新</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section id="structure" class="card">
+                <h2>项目结构解析</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>标准项目结构</h3>
+                        <div class="demo-section">
+                            <h4>目录结构说明</h4>
+                            <ul>
+                                <li><strong>pages/</strong> - 页面文件存放目录</li>
+                                <li><strong>static/</strong> - 静态资源目录</li>
+                                <li><strong>components/</strong> - 自定义组件目录</li>
+                                <li><strong>uni_modules/</strong> - 插件目录</li>
+                                <li><strong>manifest.json</strong> - 应用配置文件</li>
+                                <li><strong>pages.json</strong> - 页面路由配置</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>项目目录结构</h4>
+                        <pre><code>hello-uniapp/
+├── pages/
+│   └── index/
+│       └── index.vue          # 首页
+├── static/
+│   ├── logo.png              # 静态图片
+│   └── ...
+├── components/
+│   └── my-component.vue     # 自定义组件
+├── uni_modules/
+│   └── [插件目录]
+├── App.vue                   # 根组件
+├── main.js                   # 入口文件
+├── manifest.json             # 应用配置
+├── pages.json                # 页面路由
+└── uni.scss                  # 全局样式</code></pre>
+                    </div>
+                </div>
+
+                <div class="comparison-box">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>文件</th>
+                                <th>作用</th>
+                                <th>重要程度</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>App.vue</code></td>
+                                <td>应用根组件，全局样式和生命周期</td>
+                                <td>⭐⭐⭐</td>
+                            </tr>
+                            <tr>
+                                <td><code>pages.json</code></td>
+                                <td>页面路由配置，导航栏设置</td>
+                                <td>⭐⭐⭐</td>
+                            </tr>
+                            <tr>
+                                <td><code>manifest.json</code></td>
+                                <td>应用基本信息，权限配置</td>
+                                <td>⭐⭐⭐</td>
+                            </tr>
+                            <tr>
+                                <td><code>main.js</code></td>
+                                <td>应用入口，全局配置</td>
+                                <td>⭐⭐</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer>
+                <p>下一节：<a href="4-2-pages-and-navigation.html">页面与导航</a></p>
+                <p>&copy; 2024 UniApp 基础入门教程</p>
+            </footer>
+        </div>
+    </main>
+
+    <script src="../main.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.2 云数据库基础：集合、记录与字段</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; max-width: 800px; margin: auto; background-color: #f9f9f9; }
+        h1, h2 { color: #2c3e50; }
+        .code-block { background-color: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        .note { background-color: #e7f3ff; padding: 15px; border-left: 4px solid #2196F3; margin: 15px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>5.2 云数据库基础：集合、记录与字段</h1>
+
+    <h2>数据库结构对比</h2>
+    <table>
+        <tr>
+            <th>关系型数据库</th>
+            <th>JSON 文档型数据库</th>
+        </tr>
+        <tr>
+            <td>数据库 database</td>
+            <td>数据库 database</td>
+        </tr>
+        <tr>
+            <td>表 table</td>
+            <td>集合 collection</td>
+        </tr>
+        <tr>
+            <td>行 row</td>
+            <td>记录 record/doc</td>
+        </tr>
+        <tr>
+            <td>列 column/field</td>
+            <td>字段 field</td>
+        </tr>
+    </table>
+
+    <h2>创建第一个集合</h2>
+    <p>在 uniCloud 控制台创建名为 "user" 的集合：</p>
+    <ol>
+        <li>进入 uniCloud 控制台</li>
+        <li>选择"云数据库" → "云数据库"</li>
+        <li>点击"创建集合"</li>
+        <li>输入集合名称：user</li>
+        <li>点击"创建"</li>
+    </ol>
+
+    <h2>数据示例</h2>
+    <p>user 集合中的数据示例：</p>
+    <div class="code-block">
+        {
+            "_id": "507f1f77bcf86cd799439011",
+            "name": "张三",
+            "age": 25,
+            "email": "zhangsan@example.com",
+            "created_at": 1609459200000,
+            "profile": {
+                "avatar": "https://example.com/avatar.jpg",
+                "bio": "前端开发者"
+            }
+        }
+    </div>
+
+    <div class="note">
+        <strong>注意</strong>：每条记录都会自动生成一个唯一的 _id 字段作为主键。
+    </div>
+
+    <h2>基本数据类型</h2>
+    <ul>
+        <li><strong>String</strong>：字符串</li>
+        <li><strong>Number</strong>：数字（包括整数和浮点数）</li>
+        <li><strong>Boolean</strong>：布尔值</li>
+        <li><strong>Object</strong>：对象</li>
+        <li><strong>Array</strong>：数组</li>
+        <li><strong>Date</strong>：日期（存储为时间戳）</li>
+        <li><strong>GeoPoint</strong>：地理位置</li>
+    </ul>
+
+    <h2>嵌套数据结构</h2>
+    <p>JSON 文档型数据库支持灵活的嵌套结构：</p>
+    <div class="code-block">
+        {
+            "name": "李四",
+            "login_log": [
+                {
+                    "login_date": 1609459200000,
+                    "login_ip": "192.168.1.1"
+                },
+                {
+                    "login_date": 1609545600000,
+                    "login_ip": "192.168.1.2"
+                }
+            ]
+        }
+    </div>
+</body>
+</html>

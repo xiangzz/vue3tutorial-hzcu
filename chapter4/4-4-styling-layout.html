@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniApp 基础入门 - 第4节：样式与布局</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav>
+        <h2>UniApp 基础入门</h2>
+        <ul>
+            <li><a href="../../index.html">🏠 首页</a></li>
+            <li><a href="4-3-components-basics.html">4.3 组件基础</a></li>
+            <li><a href="#styling" class="active">4.4 样式系统</a></li>
+            <li><a href="#flexbox">4.5 Flex布局</a></li>
+                            <li><a href="#responsive">4.6 响应式设计</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <div class="container">
+            <header>
+                <h1>样式与布局</h1>
+                <p>掌握 UniApp 的样式系统和响应式布局</p>
+            </header>
+
+            <section id="styling" class="card">
+                <h2>样式系统</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>样式特点</h3>
+                        <div class="demo-section">
+                            <h4>支持的样式特性</h4>
+                            <ul>
+                                <li>CSS 大部分特性</li>
+                                <li>rpx 响应式单位</li>
+                                <li>内联样式</li>
+                                <li>条件样式</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>样式作用域</h4>
+                            <ul>
+                                <li><code>scoped</code> - 组件级作用域</li>
+                                <li><code>lang="scss"</code> - 使用预处理器</li>
+                                <li><code>App.vue</code> - 全局样式</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>样式示例</h4>
+                        <pre><code>&lt;!-- 内联样式 --&gt;
+&lt;view :style="{ color: activeColor, fontSize: fontSize + 'rpx' }"&gt;
+  内联样式文本
+&lt;/view&gt;
+
+&lt;!-- 条件样式 --&gt;
+&lt;view 
+  :class="{ active: isActive, 'text-danger': hasError }"
+  class="base-class"
+&gt;
+  条件样式文本
+&lt;/view&gt;
+
+&lt;!-- 计算属性样式 --&gt;
+&lt;view :class="computedClass"&gt;
+  计算属性样式
+&lt;/view&gt;
+
+&lt;style scoped&gt;
+/* 组件样式 */
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+}
+
+.active {
+  color: #007AFF;
+  font-weight: bold;
+}
+
+.text-danger {
+  color: #ff4d4f;
+}
+
+@media screen and (max-width: 750rpx) {
+  .container {
+    padding: 10rpx;
+  }
+}
+&lt;/style&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="comparison-box">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>单位</th>
+                                <th>说明</th>
+                                <th>使用场景</th>
+                                <th>示例</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>rpx</td>
+                                <td>响应式像素</td>
+                                <td>移动端适配</td>
+                                <td><code>width: 750rpx</code></td>
+                            </tr>
+                            <tr>
+                                <td>px</td>
+                                <td>物理像素</td>
+                                <td>固定尺寸</td>
+                                <td><code>border: 1px</code></td>
+                            </tr>
+                            <tr>
+                                <td>%</td>
+                                <td>百分比</td>
+                                <td>相对布局</td>
+                                <td><code>width: 50%</code></td>
+                            </tr>
+                            <tr>
+                                <td>vh/vw</td>
+                                <td>视口单位</td>
+                                <td>全屏布局</td>
+                                <td><code>height: 100vh</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="flexbox" class="card">
+                <h2>Flex 布局</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>Flex 容器属性</h3>
+                        <div class="demo-section">
+                            <h4>主轴方向</h4>
+                            <ul>
+                                <li><code>flex-direction: row</code> - 水平排列</li>
+                                <li><code>flex-direction: column</code> - 垂直排列</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>对齐方式</h4>
+                            <ul>
+                                <li><code>justify-content</code> - 主轴对齐</li>
+                                <li><code>align-items</code> - 交叉轴对齐</li>
+                                <li><code>flex-wrap</code> - 换行设置</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>Flex 布局示例</h4>
+                        <pre><code>&lt;!-- 水平居中布局 --&gt;
+&lt;view class="flex-center"&gt;
+  &lt;text&gt;水平居中内容&lt;/text&gt;
+&lt;/view&gt;
+
+&lt;!-- 两端对齐布局 --&gt;
+&lt;view class="flex-between"&gt;
+  &lt;text&gt;左侧内容&lt;/text&gt;
+  &lt;text&gt;右侧内容&lt;/text&gt;
+&lt;/view&gt;
+
+&lt;!-- 垂直居中布局 --&gt;
+&lt;view class="flex-column-center"&gt;
+  &lt;text&gt;垂直居中内容&lt;/text&gt;
+&lt;/view&gt;
+
+&lt;!-- 网格布局 --&gt;
+&lt;view class="grid-container"&gt;
+  &lt;view class="grid-item" v-for="i in 4" :key="i"&gt;
+    项目 {{ i }}
+  &lt;/view&gt;
+&lt;/view&gt;
+
+&lt;style scoped&gt;
+/* 水平居中 */
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100rpx;
+  background: #f0f0f0;
+}
+
+/* 两端对齐 */
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background: #f9f9f9;
+}
+
+/* 垂直居中 */
+.flex-column-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 200rpx;
+  background: #f5f5f5;
+}
+
+/* 网格布局 */
+.grid-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 20rpx;
+}
+.grid-item {
+  width: 48%;
+  height: 200rpx;
+  margin-bottom: 20rpx;
+  background: #007AFF;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10rpx;
+}
+&lt;/style&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>实际应用场景</h3>
+                        <div class="demo-section">
+                            <h4>商品卡片布局</h4>
+                            <p>使用 Flex 实现商品列表的灵活布局</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>商品列表布局</h4>
+                        <pre><code>&lt;!-- 商品列表组件 --&gt;
+&lt;template&gt;
+  &lt;view class="product-list"&gt;
+    &lt;view class="product-item" v-for="item in products" :key="item.id"&gt;
+      &lt;image class="product-image" :src="item.image" /&gt;
+      &lt;view class="product-info"&gt;
+        &lt;text class="product-title"&gt;{{ item.title }}&lt;/text&gt;
+        &lt;view class="product-price-row"&gt;
+          &lt;text class="product-price"&gt;¥{{ item.price }}&lt;/text&gt;
+          &lt;text class="product-original"&gt;¥{{ item.originalPrice }}&lt;/text&gt;
+        &lt;/view&gt;
+      &lt;/view&gt;
+    &lt;/view&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.product-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 20rpx;
+}
+
+.product-item {
+  width: 48%;
+  margin-bottom: 20rpx;
+  background: white;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.product-image {
+  width: 100%;
+  height: 300rpx;
+}
+
+.product-info {
+  padding: 20rpx;
+}
+
+.product-title {
+  font-size: 28rpx;
+  color: #333;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-price-row {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+.product-price {
+  font-size: 32rpx;
+  color: #ff4d4f;
+  font-weight: bold;
+}
+
+.product-original {
+  font-size: 24rpx;
+  color: #999;
+  text-decoration: line-through;
+  margin-left: 10rpx;
+}
+&lt;/style&gt;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="responsive" class="card">
+                <h2>响应式设计</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>响应式原则</h3>
+                        <div class="demo-section">
+                            <h4>适配策略</h4>
+                            <ul>
+                                <li>使用 rpx 单位自动适配</li>
+                                <li>Flex 布局弹性适配</li>
+                                <li>百分比宽度适配</li>
+                                <li>媒体查询适配</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>屏幕适配</h4>
+                            <ul>
+                                <li>微信小程序：375rpx = 屏幕宽度</li>
+                                <li>H5：750rpx = 屏幕宽度</li>
+                                <li>App：750rpx = 屏幕宽度</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>响应式布局示例</h4>
+                        <pre><code>&lt;!-- 响应式容器 --&gt;
+&lt;view class="responsive-container"&gt;
+  &lt;view class="responsive-item" v-for="i in 6" :key="i"&gt;
+    响应式项目 {{ i }}
+  &lt;/view&gt;
+&lt;/view&gt;
+
+&lt;style scoped&gt;
+.responsive-container {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20rpx;
+  gap: 20rpx;
+}
+
+.responsive-item {
+  background: #007AFF;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10rpx;
+  
+  /* 默认：2列布局 */
+  width: calc(50% - 10rpx);
+  height: 200rpx;
+  font-size: 28rpx;
+}
+
+/* 平板：3列布局 */
+@media screen and (min-width: 768rpx) {
+  .responsive-item {
+    width: calc(33.33% - 14rpx);
+    height: 250rpx;
+    font-size: 32rpx;
+  }
+}
+
+/* 大屏：4列布局 */
+@media screen and (min-width: 1024rpx) {
+  .responsive-item {
+    width: calc(25% - 15rpx);
+    height: 300rpx;
+    font-size: 36rpx;
+  }
+}
+
+/* 横屏适配 */
+@media screen and (orientation: landscape) {
+  .responsive-container {
+    padding: 40rpx;
+  }
+}
+&lt;/style&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>实用工具类</h3>
+                        <div class="demo-section">
+                            <h4>常用工具类</h4>
+                            <p>创建通用的样式工具类</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>通用工具类</h4>
+                        <pre><code>/* 通用工具类 */
+/* 文本对齐 */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+/* 边距 */
+.m-10 { margin: 10rpx; }
+.m-20 { margin: 20rpx; }
+.mt-10 { margin-top: 10rpx; }
+.mb-10 { margin-bottom: 10rpx; }
+.ml-10 { margin-left: 10rpx; }
+.mr-10 { margin-right: 10rpx; }
+
+.p-10 { padding: 10rpx; }
+.p-20 { padding: 20rpx; }
+
+/* Flex 工具类 */
+.flex { display: flex; }
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-1 { flex: 1; }
+.flex-2 { flex: 2; }
+
+/* 文字样式 */
+.text-xs { font-size: 20rpx; }
+.text-sm { font-size: 24rpx; }
+.text-base { font-size: 28rpx; }
+.text-lg { font-size: 32rpx; }
+.text-xl { font-size: 36rpx; }
+
+.text-primary { color: #007AFF; }
+.text-success { color: #4CAF50; }
+.text-warning { color: #FF9800; }
+.text-danger { color: #FF4D4F; }
+.text-muted { color: #999999; }
+
+/* 背景色 */
+.bg-white { background-color: #FFFFFF; }
+.bg-gray { background-color: #F5F5F5; }
+.bg-primary { background-color: #007AFF; }
+.bg-success { background-color: #4CAF50; }
+
+/* 边框圆角 */
+.rounded { border-radius: 8rpx; }
+.rounded-lg { border-radius: 16rpx; }
+.rounded-full { border-radius: 50%; }
+
+/* 阴影 */
+.shadow {
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+.shadow-lg {
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.12);
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 最佳实践：</strong>
+                    <ul>
+                        <li>优先使用 rpx 单位，确保跨端适配</li>
+                        <li>合理使用 Flex 布局，避免绝对定位</li>
+                        <li>创建通用工具类，提高开发效率</li>
+                        <li>使用 scoped 避免样式污染</li>
+                        <li>合理使用媒体查询进行精细适配</li>
+                    </ul>
+                </div>
+
+                <div class="practice">
+                    <h3>🎯 动手练习</h3>
+                    <ol>
+                        <li>创建一个商品详情页，使用 Flex 布局</li>
+                        <li>实现响应式图片展示区域</li>
+                        <li>创建价格区域的弹性布局</li>
+                        <li>添加底部固定购买按钮</li>
+                        <li>使用工具类优化样式代码</li>
+                    </ol>
+                </div>
+            </section>
+
+            <footer>
+                <p>上一节：<a href="4-3-components-basics.html">组件基础</a> | 下一节：<a href="4-5-api-integration.html">API 集成</a></p>
+                <p>&copy; 2024 UniApp 基础入门教程</p>
+            </footer>
+        </div>
+    </main>
+
+    <script src="../main.js"></script>
+</body>
+</html>

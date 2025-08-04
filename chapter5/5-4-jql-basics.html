@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.4 JQL 查询语言基础语法</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; max-width: 800px; margin: auto; background-color: #f9f9f9; }
+        h1, h2 { color: #2c3e50; }
+        .code-block { background-color: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        .note { background-color: #e7f3ff; padding: 15px; border-left: 4px solid #2196F3; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <h1>5.4 JQL 查询语言基础语法</h1>
+
+    <h2>什么是 JQL？</h2>
+    <p>JQL（JavaScript Query Language）是 uniCloud 提供的 JavaScript 风格数据库查询语言，比传统 SQL 和 MongoDB API 更易用。</p>
+
+    <h2>基础查询语法</h2>
+    <div class="code-block">
+        // 查询所有用户
+        const db = uniCloud.database()
+        const res = await db.collection('user').get()
+
+        // 条件查询
+        const res = await db.collection('user')
+            .where({
+                age: db.command.gt(18)
+            })
+            .get()
+
+        // 字段筛选
+        const res = await db.collection('user')
+            .field('name, age, email')
+            .get()
+
+        // 排序
+        const res = await db.collection('user')
+            .orderBy('created_at', 'desc')
+            .get()
+
+        // 分页
+        const res = await db.collection('user')
+            .skip(10)
+            .limit(5)
+            .get()
+    </div>
+
+    <h2>条件操作符</h2>
+    <ul>
+        <li><strong>eq</strong>：等于</li>
+        <li><strong>neq</strong>：不等于</li>
+        <li><strong>gt</strong>：大于</li>
+        <li><strong>gte</strong>：大于等于</li>
+        <li><strong>lt</strong>：小于</li>
+        <li><strong>lte</strong>：小于等于</li>
+        <li><strong>in</strong>：包含在数组中</li>
+        <li><strong>nin</strong>：不包含在数组中</li>
+    </ul>
+
+    <div class="code-block">
+        const cmd = db.command
+
+        // 年龄大于18且小于60
+        .where({
+            age: cmd.gt(18).and(cmd.lt(60))
+        })
+
+        // 状态为激活或待审核
+        .where({
+            status: cmd.in(['active', 'pending'])
+        })
+
+        // 模糊查询（正则表达式）
+        .where({
+            name: new RegExp('张')
+        })
+    </div>
+
+    <h2>增删改操作</h2>
+    <div class="code-block">
+        // 新增数据
+        const res = await db.collection('user').add({
+            name: '王五',
+            age: 28,
+            email: 'wangwu@example.com'
+        })
+
+        // 更新数据
+        const res = await db.collection('user')
+            .doc('507f1f77bcf86cd799439011')
+            .update({
+                age: 29
+            })
+
+        // 删除数据
+        const res = await db.collection('user')
+            .doc('507f1f77bcf86cd799439011')
+            .remove()
+    </div>
+
+    <h2>联表查询</h2>
+    <div class="code-block">
+        // 使用 getTemp 和 lookup
+        const userTemp = db.collection('user').getTemp()
+        const orderTemp = db.collection('order').getTemp()
+
+        const res = await db.collection(userTemp, orderTemp)
+            .where('user._id == order.user_id')
+            .field('user.name as user_name, order.total_price')
+            .get()
+    </div>
+
+    <div class="note">
+        <strong>提示</strong>：JQL 联表查询比传统 MongoDB 的 $lookup 更易用，支持更复杂的关联关系。
+    </div>
+</body>
+</html>

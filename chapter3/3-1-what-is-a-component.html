@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 3 教程 - 什么是组件？</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Vue 3 教程</h1>
+        <nav>
+            <a href="../index.html">目录</a>
+        </nav>
+    </header>
+    <main>
+        <h2>第三章：组件化开发</h2>
+        <h3>3.1 什么是组件？</h3>
+        
+        <section>
+            <h4>组件化思想</h4>
+            <p>组件是可复用的 Vue 实例，且带有一个名字。我们可以在一个通过 `new Vue` 创建的 Vue 根实例中，把这个组件作为自定义元素来使用。</p>
+            <p>组件化是 Vue 的一个重要思想，它允许我们将一个大型应用拆分成一个个功能独立、可复用的单元。每个组件都包含了自身的模板、脚本和样式，使得开发和维护变得更加容易。</p>
+        </section>
+
+        <section>
+            <h4>一个简单的组件示例</h4>
+            <p>下面是一个简单的按钮组件示例，它可以在被点击时计数。</p>
+            <div id="app">
+                <button-counter></button-counter>
+                <button-counter></button-counter>
+                <button-counter></button-counter>
+            </div>
+
+            <script>
+                const app = Vue.createApp({});
+
+                app.component('button-counter', {
+                    data() {
+                        return {
+                            count: 0
+                        }
+                    },
+                    template: `<button @click="count++">You clicked me {{ count }} times.</button>`
+                });
+
+                app.mount('#app');
+            </script>
+        </section>
+
+    </main>
+</body>
+</html>

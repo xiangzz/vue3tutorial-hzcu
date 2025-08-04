@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript基础教程 | Vue新手教程</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li><a href="#intro" class="active">JS 简介</a></li>
+            <li><a href="#variables">变量与数据类型</a></li>
+            <li><a href="#functions">函数</a></li>
+            <li><a href="#dom">DOM 操作</a></li>
+            <li><a href="#events">事件处理</a></li>
+            <li><a href="#practice">综合练习</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header>
+            <h1>JavaScript 基础入门</h1>
+            <p>掌握为网页添加交互和动态功能的语言。</p>
+        </header>
+
+        <div class="container">
+            <div class="card" id="intro">
+                <h2>什么是 JavaScript？</h2>
+                <p>JavaScript (简称 JS) 是一种高级的、解释型的编程语言。它使得网页能够响应用户的操作，是前端开发三大核心技术（HTML, CSS, JavaScript）中负责“行为”的部分。</p>
+                <div class="vue-hint">
+                    <p><strong>与Vue的关系</strong>：Vue.js 本身就是一个 JavaScript 框架。我们使用 JavaScript 来定义 Vue 组件、处理数据、响应事件和实现复杂的应用逻辑。</p>
+                </div>
+            </div>
+
+            <div class="card" id="embedding">
+                <h2>如何在HTML中嵌入JavaScript</h2>
+                <p>在开始学习JavaScript语法之前，我们先了解如何在HTML页面中使用JavaScript。有三种主要方式：</p>
+                
+                <h3>方式一：内联脚本（Inline JavaScript）</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <h4>点击按钮测试</h4>
+                        <button onclick="showMessage()">点击我</button>
+                        <p id="inline-result">等待点击...</p>
+                        
+                        <script>
+                        function showMessage() {
+                            document.getElementById('inline-result').textContent = '你好！这是内联JavaScript调用！';
+                        }
+                        </script>
+                    </div>
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>内联事件处理器</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>&lt;!-- HTML部分 --&gt;
+&lt;button onclick="showMessage()"&gt;点击我&lt;/button&gt;
+&lt;p id="inline-result"&gt;等待点击...&lt;/p&gt;
+
+&lt;!-- JavaScript部分 --&gt;
+&lt;script&gt;
+function showMessage() {
+    document.getElementById('inline-result').textContent = '你好！这是内联JavaScript调用！';
+}
+&lt;/script&gt;</code></pre>
+                    </div>
+                </div>
+
+                <h3>方式二：内部脚本（Internal JavaScript）</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <h4>简单计算器</h4>
+                        <input type="number" id="num1" placeholder="数字1" style="width: 80px;">
+                        +
+                        <input type="number" id="num2" placeholder="数字2" style="width: 80px;">
+                        <button onclick="calculateSum()">=</button>
+                        <span id="sum-result">?</span>
+                        
+                        <script>
+                        function calculateSum() {
+                            const n1 = parseFloat(document.getElementById('num1').value) || 0;
+                            const n2 = parseFloat(document.getElementById('num2').value) || 0;
+                            document.getElementById('sum-result').textContent = n1 + n2;
+                        }
+                        </script>
+                    </div>
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>内部JavaScript</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>&lt;!-- HTML部分 --&gt;
+&lt;input type="number" id="num1" placeholder="数字1" style="width: 80px;"&gt;
++
+&lt;input type="number" id="num2" placeholder="数字2" style="width: 80px;"&gt;
+&lt;button onclick="calculateSum()"&gt;=&lt;/button&gt;
+&lt;span id="sum-result"&gt;?&lt;/span&gt;
+
+&lt;!-- JavaScript部分（放在&lt;script&gt;标签内） --&gt;
+&lt;script&gt;
+function calculateSum() {
+    // 获取输入值并计算
+    const n1 = parseFloat(document.getElementById('num1').value) || 0;
+    const n2 = parseFloat(document.getElementById('num2').value) || 0;
+    document.getElementById('sum-result').textContent = n1 + n2;
+}
+&lt;/script&gt;</code></pre>
+                    </div>
+                </div>
+
+                <h3>方式三：外部脚本（External JavaScript）⭐ 推荐</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <h4>外部文件示例</h4>
+                        <button onclick="greetUser()">打招呼</button>
+                        <button onclick="changeBackground()">换背景色</button>
+                        <p id="greeting-text">点击按钮体验外部JavaScript文件的功能！</p>
+                    </div>
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>外部JavaScript文件</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>&lt;!-- 在HTML中引入外部JS文件 --&gt;
+&lt;script src="main.js"&gt;&lt;/script&gt;
+
+// main.js 文件内容：
+function greetUser() {
+    const name = prompt('请输入你的名字：') || '朋友';
+    document.getElementById('greeting-text').textContent = 
+        `你好，${name}！欢迎使用JavaScript！`;
+}
+
+function changeBackground() {
+    const colors = ['#ff9999', '#99ff99', '#9999ff', '#ffff99'];
+    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    document.body.style.backgroundColor = randomColor;
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <p><strong>最佳实践建议</strong></p>
+                    <ul>
+                        <li><strong>外部文件</strong>：将JavaScript代码放在单独的.js文件中（推荐）</li>
+                        <li><strong>文件位置</strong>：通常放在<code>&lt;/body&gt;</code>标签之前，确保HTML元素已加载</li>
+                        <li><strong>defer属性</strong>：使用<code>&lt;script src="file.js" defer&gt;&lt;/script&gt;</code>确保DOM加载完成后再执行</li>
+                        <li><strong>避免内联</strong>：尽量不要使用HTML的onclick等内联事件，保持结构、样式、行为分离</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" id="variables">
+                <h2>变量与数据类型</h2>
+                <p>变量是存储数据的容器。在现代 JavaScript (ES6+) 中，我们主要使用 <code>let</code> 来声明一个可变的变量，和 <code>const</code> 来声明一个不可变的常量。</p>
+                
+                <h3>为什么使用 let 和 const？</h3>
+                <div class="tip-box">
+                    <p><strong>var vs let vs const</strong></p>
+                    <ul>
+                        <li><code>var</code>：旧语法，存在作用域问题（避免使用）</li>
+                        <li><code>let</code>：可变变量，推荐使用</li>
+                        <li><code>const</code>：不可重新赋值，优先使用</li>
+                    </ul>
+                </div>
+
+                <h3>与Java的对比：变量声明</h3>
+                <div class="comparison-box">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>特性</th>
+                                <th>Java</th>
+                                <th>JavaScript</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>类型系统</strong></td>
+                                <td><code>int age = 25;</code></td>
+                                <td><code>let age = 25;</code></td>
+                                <td>Java是<strong>强类型</strong>，必须声明类型；JavaScript是<strong>弱类型</strong>，类型自动推断</td>
+                            </tr>
+                            <tr>
+                                <td><strong>变量声明</strong></td>
+                                <td><code>String name = "张三";</code></td>
+                                <td><code>const name = "张三";</code></td>
+                                <td>JavaScript用<code>let</code>/<code>const</code>，Java用类型关键字</td>
+                            </tr>
+                            <tr>
+                                <td><strong>常量</strong></td>
+                                <td><code>final double PI = 3.14;</code></td>
+                                <td><code>const PI = 3.14;</code></td>
+                                <td>两者都支持常量，但语法不同</td>
+                            </tr>
+                            <tr>
+                                <td><strong>作用域</strong></td>
+                                <td>块级作用域</td>
+                                <td>函数作用域 + 块级作用域</td>
+                                <td>JavaScript的<code>let</code>/<code>const</code>也是块级作用域</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>基本数据类型对比</h3>
+                <div class="comparison-box">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Java类型</th>
+                                <th>JavaScript类型</th>
+                                <th>描述</th>
+                                <th>示例对比</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>String</code></td>
+                                <td><code>String</code></td>
+                                <td>文本字符串</td>
+                                <td>
+                                    Java: <code>String name = "Alice";</code><br>
+                                    JS: <code>const name = "Alice";</code>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>int</code>, <code>double</code></td>
+                                <td><code>Number</code></td>
+                                <td>数字（整数和浮点数统一）</td>
+                                <td>
+                                    Java: <code>int age = 30; double price = 19.99;</code><br>
+                                    JS: <code>const age = 30; const price = 19.99;</code>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>boolean</code></td>
+                                <td><code>Boolean</code></td>
+                                <td>逻辑值</td>
+                                <td>
+                                    Java: <code>boolean isActive = true;</code><br>
+                                    JS: <code>const isActive = true;</code>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>null</code></td>
+                                <td><code>null</code></td>
+                                <td>空值</td>
+                                <td>
+                                    Java: <code>String user = null;</code><br>
+                                    JS: <code>const user = null;</code>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>无对应</td>
+                                <td><code>undefined</code></td>
+                                <td>未定义</td>
+                                <td>
+                                    Java: 编译错误<br>
+                                    JS: <code>let city; // undefined</code>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>JavaScript独有的特性</h3>
+                <div class="tag-info">
+                    <h4>动态类型</h4>
+                    <p>JavaScript变量可以存储任何类型的值，且可以在运行时改变：</p>
+                    <pre><code>let x = 42;    // 现在是数字
+x = "Hello";   // 现在是字符串
+x = true;      // 现在是布尔值</code></pre>
+                </div>
+
+                <h3>基本数据类型（JavaScript视角）</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>类型</th>
+                            <th>描述</th>
+                            <th>示例</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>String</strong></td>
+                            <td>文本字符串</td>
+                            <td><code>const name = 'Alice';</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Number</strong></td>
+                            <td>数字（整数或浮点数）</td>
+                            <td><code>let age = 30;</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Boolean</strong></td>
+                            <td>逻辑值，真或假</td>
+                            <td><code>const isActive = true;</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Null</strong></td>
+                            <td>表示"无"值的特殊关键字</td>
+                            <td><code>let user = null;</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Undefined</strong></td>
+                            <td>表示变量已声明但未赋值</td>
+                            <td><code>let city;</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>复杂数据类型对比</h3>
+                <div class="comparison-box">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Java</th>
+                                <th>JavaScript</th>
+                                <th>主要区别</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>类/对象</strong><br>
+                                    <code>class Person {<br>
+  String name;<br>
+  int age;<br>
+}</code><br><br>
+                                    <strong>实例化</strong><br>
+                                    <code>Person p = new Person();<br>
+p.name = "Bob";</code>
+                                </td>
+                                <td>
+                                    <strong>对象字面量</strong><br>
+                                    <code>const person = {<br>
+  name: 'Bob',<br>
+  age: 25,<br>
+  isStudent: false<br>
+};</code>
+                                </td>
+                                <td>
+                                    • Java需要定义类，JS可以直接创建对象<br>
+                                    • Java是静态类型，JS是动态类型<br>
+                                    • JS对象属性可以随时添加/删除
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>数组</strong><br>
+                                    <code>String[] fruits =<br>  {"Apple", "Banana"};<br><br>
+int[] numbers = {1, 2, 3};</code>
+                                </td>
+                                <td>
+                                    <strong>数组</strong><br>
+                                    <code>const fruits = ['Apple', 'Banana'];<br><br>
+const numbers = [1, 2, 3];</code>
+                                </td>
+                                <td>
+                                    • Java数组固定类型，JS数组可以混合类型<br>
+                                    • Java数组长度固定，JS数组动态扩展<br>
+                                    • JS数组内置更多方法（map, filter等）
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tag-info">
+                    <h4>对象 (Object) - JavaScript方式</h4>
+                    <p>键值对的集合，用于表示一个实体。与Java的类实例不同，JS对象可以直接创建：</p>
+                    <pre><code>const person = {
+  name: 'Bob',
+  age: 25,
+  isStudent: false,
+  hobbies: ['reading', 'coding', 'music']
+};
+
+// 访问对象属性（比Java更灵活）
+console.log(person.name); // Bob
+console.log(person['age']); // 25
+
+// 可以随时添加新属性（Java中不可行）
+person.email = 'bob@example.com';</code></pre>
+                </div>
+                <div class="tag-info">
+                    <h4>数组 (Array) - JavaScript方式</h4>
+                    <p>值的有序列表，与Java数组不同，JS数组更灵活：</p>
+                    <pre><code>const fruits = ['Apple', 'Banana', 'Cherry'];
+
+// 数组常用操作（比Java更丰富）
+fruits.push('Orange'); // 添加元素
+fruits[0]; // 访问第一个元素: Apple
+fruits.length; // 数组长度: 4
+
+// 可以存储不同类型的值
+const mixed = ['text', 123, true, {name: 'test'}];</code></pre>
+                </div>
+
+                <h3>模板字符串</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <p>模板字符串让字符串拼接更简单：</p>
+                        <div id="template-demo">点击按钮查看效果</div>
+                        <button onclick="showTemplateDemo()">演示模板字符串</button>
+                    </div>
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>模板字符串 vs 传统拼接</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>// 传统方式（繁琐）
+const name = '小明';
+const age = 18;
+const message1 = '你好，' + name + '，你今年' + age + '岁了。';
+
+// 模板字符串（简洁）
+const message2 = `你好，${name}，你今年${age}岁了。`;
+
+// 支持表达式
+const message3 = `明年你就${age + 1}岁了。`;</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="control-flow">
+                <h2>控制流程</h2>
+                <p>掌握条件判断和循环是编程的基础技能。</p>
+                
+                <h3>条件语句</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <p>请输入你的年龄：</p>
+                        <input type="number" id="age-input" placeholder="输入年龄" min="1" max="120">
+                        <button onclick="checkAge()">检查</button>
+                        <p id="age-result"></p>
+                    </div>
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>if-else 条件判断</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>// 简单if语句
+if (age >= 18) {
+  console.log('你是成年人');
+}
+
+// if-else语句
+if (score >= 90) {
+  console.log('优秀');
+} else if (score >= 60) {
+  console.log('及格');
+} else {
+  console.log('不及格');
+}
+
+// 三元运算符（简洁写法）
+const status = age >= 18 ? '成年人' : '未成年人';</code></pre>
+                    </div>
+                </div>
+
+                <h3>循环语句</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <h4>循环演示</h4>
+                        <button onclick="showLoopDemo()">运行循环演示</button>
+                        <div id="loop-result"></div>
+                    </div>
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>三种循环方式</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>// 1. for循环（最常用）
+for (let i = 0; i < 5; i++) {
+  console.log(`第${i + 1}次循环`);
+}
+
+// 2. while循环
+let count = 0;
+while (count < 3) {
+  console.log(`计数：${count}`);
+  count++;
+}
+
+// 3. for...of循环（遍历数组）
+const fruits = ['苹果', '香蕉', '橙子'];
+for (const fruit of fruits) {
+  console.log(`我喜欢${fruit}`);
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="functions">
+                <h2>函数</h2>
+                <p>函数是一段可重复使用的代码块，用于执行特定任务。函数可以接受输入（参数）并返回一个输出（返回值）。</p>
+                
+                <h3>函数的不同写法</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <p>打开浏览器的开发者工具控制台查看函数输出。</p>
+                        <button onclick="runFunctionDemo()">运行函数演示</button>
+                    </div>
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>函数声明 vs 函数表达式 vs 箭头函数</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>// 1. 传统函数声明（会被提升）
+function greet(name) {
+  return `你好，${name}！`;
+}
+
+// 2. 函数表达式（不会被提升）
+const add = function(a, b) {
+  return a + b;
+};
+
+// 3. ES6 箭头函数（简洁写法）
+const multiply = (a, b) => a * b;
+
+// 4. 带默认参数的函数
+const introduce = (name, age = 18) => {
+  return `我是${name}，今年${age}岁。`;
+};
+
+// 调用函数
+console.log(greet('小明'));        // 你好，小明！
+console.log(add(5, 3));          // 8
+console.log(multiply(4, 7));     // 28
+console.log(introduce('小红'));   // 我是小红，今年18岁。</code></pre>
+                    </div>
+                </div>
+
+                <h3>数组方法实战</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <h4>数组方法演示</h4>
+                        <button onclick="runArrayDemo()">运行数组演示</button>
+                        <div id="array-demo-result"></div>
+                    </div>
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>常用数组方法</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>const numbers = [1, 2, 3, 4, 5];
+
+// 1. map - 转换数组
+const doubled = numbers.map(n => n * 2);
+// 结果: [2, 4, 6, 8, 10]
+
+// 2. filter - 过滤数组
+const evens = numbers.filter(n => n % 2 === 0);
+// 结果: [2, 4]
+
+// 3. find - 查找第一个匹配项
+const firstBig = numbers.find(n => n > 3);
+// 结果: 4
+
+// 4. reduce - 累积计算
+const sum = numbers.reduce((acc, n) => acc + n, 0);
+// 结果: 15
+
+// 5. forEach - 遍历数组
+numbers.forEach((n, index) => {
+  console.log(`第${index + 1}个数字是${n}`);
+});</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="dom">
+                <h2>DOM 操作</h2>
+                <p>JavaScript 可以通过<strong>文档对象模型 (DOM)</strong> 与 HTML 文档进行交互。DOM 将整个 HTML 页面表示为一个树状结构，JS 可以读取和修改这个树上的任何节点。</p>
+                
+                <h3>DOM 查询方法</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3 id="dom-heading">原始标题</h3>
+                        <p>点击下面的按钮来改变上面的标题。</p>
+                        <button id="change-text-btn">改变文字</button>
+                        <button id="reset-text-btn">重置文字</button>
+                    </div>
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>DOM 查询和操作</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>// 1. 选取元素的不同方式
+const heading = document.getElementById('dom-heading');
+const buttons = document.querySelectorAll('button');
+const firstButton = document.querySelector('button');
+
+// 2. 修改元素内容和样式
+heading.textContent = '新标题';
+heading.style.color = 'var(--primary)';
+heading.style.fontSize = '24px';
+
+// 3. 添加和移除类
+heading.classList.add('highlight');
+heading.classList.remove('old-class');
+heading.classList.toggle('active');
+
+// 4. 创建新元素
+const newDiv = document.createElement('div');
+newDiv.textContent = '这是新创建的元素';
+document.body.appendChild(newDiv);</code></pre>
+                    </div>
+                </div>
+
+                <h3>DOM 事件处理</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <div class="color-box" id="color-box" style="width: 100px; height: 100px; background: #007bff; margin: 10px 0; border-radius: 8px;"></div>
+                        <button onclick="changeColor()">改变颜色</button>
+                        <button onclick="addBox()">添加方块</button>
+                        <button onclick="removeBox()">移除方块</button>
+                    </div>
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>事件处理完整示例</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>// 事件监听的多种方式
+
+// 方式1：addEventListener（推荐）
+document.getElementById('btn').addEventListener('click', handleClick);
+
+// 方式2：onclick属性
+document.getElementById('btn').onclick = handleClick;
+
+// 方式3：HTML内联（不推荐）
+// <button onclick="handleClick()">点击</button>
+
+// 事件对象
+function handleClick(event) {
+  console.log('点击位置:', event.clientX, event.clientY);
+  console.log('点击的元素:', event.target);
+  
+  // 阻止默认行为
+  event.preventDefault();
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="es6-features">
+                <h2>ES6+ 现代特性</h2>
+                <p>ES6（ECMAScript 2015）引入了许多现代JavaScript特性，让代码更简洁、更易读。</p>
+                
+                <h3>解构赋值</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <button onclick="runDestructuringDemo()">运行解构演示</button>
+                        <div id="destructuring-result"></div>
+                    </div>
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>解构赋值示例</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>// 数组解构
+const colors = ['red', 'green', 'blue'];
+const [first, second] = colors;
+// first = 'red', second = 'green'
+
+// 对象解构
+const user = { name: '张三', age: 20, city: '北京' };
+const { name, age } = user;
+// name = '张三', age = 20
+
+// 默认值
+const { name: username = '匿名' } = {};
+// username = '匿名'</code></pre>
+                    </div>
+                </div>
+
+                <h3>展开运算符</h3>
+                <div class="example-code">
+                    <div class="code-header">
+                        <h4>展开运算符应用</h4>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>// 合并数组
+const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+const combined = [...arr1, ...arr2]; // [1,2,3,4,5,6]
+
+// 复制对象
+const original = { a: 1, b: 2 };
+const copy = { ...original, c: 3 }; // {a:1, b:2, c:3}
+
+// 函数参数
+const numbers = [1, 2, 3];
+Math.max(...numbers); // 3</code></pre>
+                </div>
+            </div>
+
+            <div class="card" id="events">
+                <h2>事件处理</h2>
+                <p>JavaScript 可以监听用户的行为（如点击、鼠标移动、键盘输入等），并执行相应的代码。这称为事件处理。</p>
+                
+                <h3>表单事件处理</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <form id="demo-form">
+                            <input type="text" id="event-input" placeholder="在这里输入..." required>
+                            <button type="submit">提交</button>
+                        </form>
+                        <p>你在输入框里输入了: <span id="output-text"></span></p>
+                        <p>字符数: <span id="char-count">0</span></p>
+                    </div>
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>表单事件监听</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>const input = document.getElementById('event-input');
+const output = document.getElementById('output-text');
+const charCount = document.getElementById('char-count');
+
+// 实时输入监听
+input.addEventListener('input', (event) => {
+  output.textContent = event.target.value;
+  charCount.textContent = event.target.value.length;
+});
+
+// 表单提交
+const form = document.getElementById('demo-form');
+form.addEventListener('submit', (event) => {
+  event.preventDefault(); // 阻止默认提交
+  alert(`你输入的是: ${input.value}`);
+  input.value = ''; // 清空输入
+});</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card practice" id="practice">
+                <h2>综合练习：互动待办事项</h2>
+                <p>让我们创建一个完整的待办事项应用，综合运用所学的JavaScript知识！</p>
+                
+                <div class="example-output">
+                    <div style="max-width: 400px; margin: 0 auto;">
+                        <h3>我的待办事项</h3>
+                        <div>
+                            <input type="text" id="todo-input" placeholder="添加新的待办事项...">
+                            <button onclick="addTodo()">添加</button>
+                        </div>
+                        <ul id="todo-list" style="text-align: left; margin-top: 20px;"></ul>
+                        <p>总计: <span id="todo-count">0</span> 项</p>
+                    </div>
+                </div>
+                
+                <div class="example-code">
+                    <div class="code-header">
+                        <h4>待办事项完整代码</h4>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>// 待办事项数组
+let todos = [];
+
+// 添加待办事项
+function addTodo() {
+  const input = document.getElementById('todo-input');
+  const text = input.value.trim();
+  
+  if (text === '') {
+    alert('请输入待办事项！');
+    return;
+  }
+  
+  // 添加到数组
+  todos.push({
+    id: Date.now(),
+    text: text,
+    completed: false
+  });
+  
+  input.value = '';
+  renderTodos();
+}
+
+// 渲染待办事项列表
+function renderTodos() {
+  const list = document.getElementById('todo-list');
+  const count = document.getElementById('todo-count');
+  
+  list.innerHTML = '';
+  todos.forEach(todo => {
+    const li = document.createElement('li');
+    li.innerHTML = '&lt;span style="text-decoration: ' + (todo.completed ? 'line-through' : 'none') + '"&gt;' +
+                   todo.text + '&lt;/span>' +
+                   '&lt;button onclick="toggleTodo(' + todo.id + ')"&gt;' +
+                   (todo.completed ? '撤销' : '完成') + '&lt;/button&gt;' +
+                   '&lt;button onclick="deleteTodo(' + todo.id + ')">删除&lt;/button&gt;';
+    list.appendChild(li);
+  });
+  
+  count.textContent = todos.length;
+}
+
+// 切换完成状态
+function toggleTodo(id) {
+  todos = todos.map(todo => 
+    todo.id === id ? { ...todo, completed: !todo.completed } : todo
+  );
+  renderTodos();
+}
+
+// 删除待办事项
+function deleteTodo(id) {
+  todos = todos.filter(todo => todo.id !== id);
+  renderTodos();
+}
+
+// 监听回车键
+document.getElementById('todo-input').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') addTodo();
+});</code></pre>
+                </div>
+                
+                <div class="tip-box">
+                    <p><strong>💡 学习建议</strong></p>
+                    <ul>
+                        <li><strong>多动手练习</strong>：复制上面的代码到控制台运行</li>
+                        <li><strong>理解概念</strong>：不要死记硬背，要理解每个概念的作用</li>
+                        <li><strong>循序渐进</strong>：先掌握基础，再学习高级特性</li>
+                        <li><strong>查看错误</strong>：学会阅读控制台错误信息</li>
+                    </ul>
+                </div>
+                
+                <div class="vue-hint">
+                    <h4>与Vue的关系</h4>
+                    <p>这个待办事项应用如果用Vue实现会更简单：</p>
+                    <ul>
+                        <li><strong>数据响应式</strong>：Vue会自动更新DOM</li>
+                        <li><strong>模板语法</strong>：更简洁的HTML模板</li>
+                        <li><strong>组件化</strong>：可复用的待办事项组件</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>第一章：Web基础 - JavaScript篇 | Vue 3 新手教程</p>
+        </footer>
+    </main>
+
+    <script src="../main.js"></script>
+</body>
+
+</html>

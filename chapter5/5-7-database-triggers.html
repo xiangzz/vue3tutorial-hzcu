@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.7 数据库触发器与扩展 JS</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; max-width: 800px; margin: auto; background-color: #f9f9f9; }
+        h1, h2 { color: #2c3e50; }
+        .code-block { background-color: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        .note { background-color: #e7f3ff; padding: 15px; border-left: 4px solid #2196F3; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <h1>5.7 数据库触发器与扩展 JS</h1>
+
+    <h2>什么是数据库触发器？</h2>
+    <p>数据库触发器是在执行增删改查操作时自动触发的云端函数，用于实现数据一致性、自动计算等逻辑。</p>
+
+    <h2>触发器类型</h2>
+    <ul>
+        <li><strong>beforeCreate</strong>：创建前触发</li>
+        <li><strong>afterCreate</strong>：创建后触发</li>
+        <li><strong>beforeUpdate</strong>：更新前触发</li>
+        <li><strong>afterUpdate</strong>：更新后触发</li>
+        <li><strong>beforeDelete</strong>：删除前触发</li>
+        <li><strong>afterDelete</strong>：删除后触发</li>
+        <li><strong>beforeRead</strong>：读取前触发</li>
+        <li><strong>afterRead</strong>：读取后触发</li>
+    </ul>
+
+    <h2>创建触发器文件</h2>
+    <p>在 HBuilderX 中创建扩展 JS 文件：集合名.schema.ext.js</p>
+
+    <h2>自动更新时间戳示例</h2>
+    <div class="code-block">
+        // user.schema.ext.js
+        module.exports = {
+            trigger: {
+                beforeCreate: async function({
+                    collection, // 集合名
+                    addDataList, // 新增数据
+                    clientInfo, // 客户端信息
+                    userInfo // 用户信息
+                }) {
+                    // 为每条新增数据添加创建时间
+                    addDataList.forEach(item => {
+                        item.created_at = Date.now()
+                        item.updated_at = Date.now()
+                    })
+                },
+                beforeUpdate: async function({
+                    collection,
+                    updateData, // 更新数据
+                    where, // 查询条件
+                    clientInfo
+                }) {
+                    // 自动更新更新时间戳
+                    if (updateData && typeof updateData === 'object') {
+                        updateData.updated_at = Date.now()
+                    }
+                }
+            }
+        }
+    </div>
+
+    <h2>阅读量自动增加示例</h2>
+    <div class="code-block">
+        // article.schema.ext.js
+        module.exports = {
+            trigger: {
+                afterRead: async function({
+                    collection,
+                    docId, // 文档ID
+                    result, // 查询结果
+                    clientInfo
+                }) {
+                    if (docId && result && result.data) {
+                        const db = uniCloud.databaseForJQL()
+                        await db.collection('article')
+                            .doc(docId)
+                            .update({
+                                view_count: db.command.inc(1)
+                            })
+                    }
+                }
+            }
+        }
+    </div>
+
+    <h2>数据一致性示例</h2>
+    <div class="code-block">
+        // 用户发表文章后，用户表的文章数量+1
+        // article.schema.ext.js
+        module.exports = {
+            trigger: {
+                afterCreate: async function({
+                    collection,
+                    addDataList,
+                    userInfo
+                }) {
+                    const db = uniCloud.databaseForJQL()
+                    
+                    // 获取所有作者ID
+                    const userIds = [...new Set(addDataList.map(item => item.user_id))]
+                    
+                    for (const userId of userIds) {
+                        // 更新用户文章数量
+                        await db.collection('user')
+                            .doc(userId)
+                            .update({
+                                article_count: db.command.inc(addDataList.filter(item => item.user_id === userId).length)
+                            })
+                    }
+                }
+            }
+        }
+    </div>
+
+    <h2>权限验证示例</h2>
+    <div class="code-block">
+        // 删除文章前检查权限
+        module.exports = {
+            trigger: {
+                beforeDelete: async function({
+                    collection,
+                    where,
+                    userInfo
+                }) {
+                    const db = uniCloud.databaseForJQL()
+                    
+                    // 查询要删除的文章
+                    const articles = await db.collection('article')
+                        .where(where)
+                        .get()
+                    
+                    // 检查是否是作者或管理员
+                    const isAdmin = userInfo.role && userInfo.role.includes('admin')
+                    
+                    for (const article of articles.data) {
+                        if (!isAdmin && article.user_id !== userInfo.uid) {
+                            throw new Error('无权限删除他人文章')
+                        }
+                    }
+                }
+            }
+        }
+    </div>
+
+    <div class="note">
+        <strong>注意</strong>：触发器在云端执行，即使前端代码被篡改，数据一致性也能得到保证。
+    </div>
+</body>
+</html>

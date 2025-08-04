@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniApp 基础入门 - 第5节：API 集成</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav>
+        <h2>UniApp 基础入门</h2>
+        <ul>
+            <li><a href="../../index.html">🏠 首页</a></li>
+            <li><a href="4-4-styling-layout.html">4.4 样式与布局</a></li>
+            <li><a href="#uni-api" class="active">4.5 API 集成</a></li>
+            <li><a href="#network">4.6 网络请求</a></li>
+            <li><a href="#storage">4.7 数据存储</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <div class="container">
+            <header>
+                <h1>API 集成</h1>
+                <p>掌握 UniApp 的 API 系统和数据交互</p>
+            </header>
+
+            <section id="uni-api" class="card">
+                <h2>UniApp API 系统</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>API 分类</h3>
+                        <div class="demo-section">
+                            <h4>基础 API</h4>
+                            <ul>
+                                <li><code>uni.showToast</code> - 消息提示</li>
+                                <li><code>uni.showModal</code> - 模态框</li>
+                                <li><code>uni.showLoading</code> - 加载提示</li>
+                                <li><code>uni.hideLoading</code> - 隐藏加载</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>路由 API</h4>
+                            <ul>
+                                <li><code>uni.navigateTo</code> - 保留当前页面跳转</li>
+                                <li><code>uni.redirectTo</code> - 关闭当前页面跳转</li>
+                                <li><code>uni.switchTab</code> - tabBar 页面跳转</li>
+                                <li><code>uni.reLaunch</code> - 关闭所有页面跳转</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>基础 API 示例</h4>
+                        <pre><code>// 消息提示
+methods: {
+  showSuccess() {
+    uni.showToast({
+      title: '操作成功',
+      icon: 'success',
+      duration: 2000
+    })
+  },
+  
+  showModal() {
+    uni.showModal({
+      title: '提示',
+      content: '确定要删除吗？',
+      success: (res) => {
+        if (res.confirm) {
+          console.log('用户点击确定')
+          this.deleteItem()
+        } else if (res.cancel) {
+          console.log('用户点击取消')
+        }
+      }
+    })
+  },
+  
+  showLoading() {
+    uni.showLoading({
+      title: '加载中...',
+      mask: true
+    })
+    
+    setTimeout(() => {
+      uni.hideLoading()
+    }, 2000)
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="tag-info">
+                    <h4>API 使用注意事项</h4>
+                    <ul>
+                        <li>异步 API 支持 Promise 化调用</li>
+                        <li>部分 API 在不同平台有差异</li>
+                        <li>使用前需检查平台兼容性</li>
+                        <li>错误处理要完善</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="network" class="card">
+                <h2>网络请求</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>uni.request</h3>
+                        <div class="demo-section">
+                            <h4>请求配置</h4>
+                            <ul>
+                                <li><code>url</code> - 请求地址</li>
+                                <li><code>method</code> - 请求方法</li>
+                                <li><code>data</code> - 请求参数</li>
+                                <li><code>header</code> - 请求头</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>响应处理</h4>
+                            <ul>
+                                <li>状态码检查</li>
+                                <li>错误处理</li>
+                                <li>数据转换</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>网络请求封装</h4>
+                        <pre><code>// utils/request.js
+const BASE_URL = 'https://api.example.com'
+
+class Request {
+  constructor() {
+    this.baseURL = BASE_URL
+    this.timeout = 10000
+  }
+  
+  request(options) {
+    return new Promise((resolve, reject) => {
+      uni.request({
+        url: this.baseURL + options.url,
+        method: options.method || 'GET',
+        data: options.data || {},
+        header: {
+          'Content-Type': 'application/json',
+          ...options.header
+        },
+        timeout: this.timeout,
+        success: (res) => {
+          if (res.statusCode === 200) {
+            resolve(res.data)
+          } else {
+            uni.showToast({
+              title: '请求失败',
+              icon: 'none'
+            })
+            reject(res)
+          }
+        },
+        fail: (err) => {
+          uni.showToast({
+            title: '网络错误',
+            icon: 'none'
+          })
+          reject(err)
+        }
+      })
+    })
+  }
+  
+  get(url, params = {}) {
+    return this.request({
+      url,
+      method: 'GET',
+      data: params
+    })
+  }
+  
+  post(url, data = {}) {
+    return this.request({
+      url,
+      method: 'POST',
+      data
+    })
+  }
+}
+
+export default new Request()</code></pre>
+                    </div>
+                </div>
+
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>实际应用</h3>
+                        <div class="demo-section">
+                            <h4>数据列表加载</h4>
+                            <p>实现分页加载和刷新功能</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>商品列表组件</h4>
+                        <pre><code>&lt;!-- pages/products/products.vue --&gt;
+&lt;template&gt;
+  &lt;view class="container"&gt;
+    &lt;view class="search-bar"&gt;
+      &lt;input 
+        v-model="keyword" 
+        placeholder="搜索商品"
+        @confirm="searchProducts"
+      /&gt;
+    &lt;/view&gt;
+    
+    &lt;scroll-view 
+      scroll-y 
+      class="product-list"
+      @scrolltolower="loadMore"
+      refresher-enabled
+      :refresher-triggered="isRefreshing"
+      @refresherrefresh="onRefresh"
+    &gt;
+      &lt;view 
+        class="product-item" 
+        v-for="item in products" 
+        :key="item.id"
+        @tap="goToDetail(item.id)"
+      &gt;
+        &lt;image class="product-image" :src="item.image" /&gt;
+        &lt;view class="product-info"&gt;
+          &lt;text class="product-title"&gt;{{ item.title }}&lt;/text&gt;
+          &lt;text class="product-price"&gt;¥{{ item.price }}&lt;/text&gt;
+        &lt;/view&gt;
+      &lt;/view&gt;
+      
+      &lt;view v-if="loading" class="loading"&gt;
+        加载中...
+      &lt;/view&gt;
+      
+      &lt;view v-if="!hasMore" class="no-more"&gt;
+        没有更多数据了
+      &lt;/view&gt;
+    &lt;/scroll-view&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+import request from '@/utils/request.js'
+
+export default {
+  data() {
+    return {
+      products: [],
+      keyword: '',
+      page: 1,
+      pageSize: 10,
+      loading: false,
+      hasMore: true,
+      isRefreshing: false
+    }
+  },
+  onLoad() {
+    this.loadProducts()
+  },
+  methods: {
+    async loadProducts(refresh = false) {
+      if (this.loading) return
+      
+      this.loading = true
+      
+      try {
+        const params = {
+          page: refresh ? 1 : this.page,
+          pageSize: this.pageSize,
+          keyword: this.keyword
+        }
+        
+        const res = await request.get('/products', params)
+        
+        if (refresh) {
+          this.products = res.data.list
+        } else {
+          this.products = [...this.products, ...res.data.list]
+        }
+        
+        this.hasMore = res.data.list.length === this.pageSize
+        
+        if (!refresh) {
+          this.page++
+        }
+      } catch (error) {
+        console.error('加载商品失败:', error)
+      } finally {
+        this.loading = false
+        this.isRefreshing = false
+      }
+    },
+    
+    loadMore() {
+      if (this.hasMore && !this.loading) {
+        this.loadProducts()
+      }
+    },
+    
+    onRefresh() {
+      this.isRefreshing = true
+      this.hasMore = true
+      this.page = 1
+      this.loadProducts(true)
+    },
+    
+    searchProducts() {
+      this.page = 1
+      this.hasMore = true
+      this.products = []
+      this.loadProducts()
+    },
+    
+    goToDetail(id) {
+      uni.navigateTo({
+        url: `/pages/product-detail/product-detail?id=${id}`
+      })
+    }
+  }
+}
+&lt;/script&gt;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="storage" class="card">
+                <h2>数据存储</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>存储方式</h3>
+                        <div class="demo-section">
+                            <h4>本地存储</h4>
+                            <ul>
+                                <li><code>uni.setStorageSync</code> - 同步存储</li>
+                                <li><code>uni.getStorageSync</code> - 同步读取</li>
+                                <li><code>uni.removeStorageSync</code> - 同步删除</li>
+                                <li><code>uni.clearStorageSync</code> - 清空存储</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>全局数据</h4>
+                            <ul>
+                                <li>Vuex 状态管理</li>
+                                <li>globalData 全局数据</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>本地存储示例</h4>
+                        <pre><code>// 存储工具类
+class Storage {
+  // 用户信息
+  static setUserInfo(userInfo) {
+    uni.setStorageSync('userInfo', userInfo)
+  }
+  
+  static getUserInfo() {
+    return uni.getStorageSync('userInfo') || null
+  }
+  
+  static removeUserInfo() {
+    uni.removeStorageSync('userInfo')
+  }
+  
+  // 搜索历史
+  static addSearchHistory(keyword) {
+    let history = this.getSearchHistory()
+    
+    // 去重并限制数量
+    history = history.filter(item => item !== keyword)
+    history.unshift(keyword)
+    
+    if (history.length > 10) {
+      history = history.slice(0, 10)
+    }
+    
+    uni.setStorageSync('searchHistory', history)
+  }
+  
+  static getSearchHistory() {
+    return uni.getStorageSync('searchHistory') || []
+  }
+  
+  static clearSearchHistory() {
+    uni.removeStorageSync('searchHistory')
+  }
+  
+  // 购物车
+  static addToCart(product) {
+    let cart = this.getCart()
+    const existing = cart.find(item => item.id === product.id)
+    
+    if (existing) {
+      existing.quantity += 1
+    } else {
+      cart.push({
+        ...product,
+        quantity: 1
+      })
+    }
+    
+    uni.setStorageSync('cart', cart)
+  }
+  
+  static getCart() {
+    return uni.getStorageSync('cart') || []
+  }
+  
+  static updateCartQuantity(id, quantity) {
+    let cart = this.getCart()
+    const item = cart.find(item => item.id === id)
+    
+    if (item) {
+      if (quantity <= 0) {
+        cart = cart.filter(item => item.id !== id)
+      } else {
+        item.quantity = quantity
+      }
+      uni.setStorageSync('cart', cart)
+    }
+  }
+  
+  static clearCart() {
+    uni.removeStorageSync('cart')
+  }
+}
+
+export default Storage</code></pre>
+                    </div>
+                </div>
+
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>用户登录示例</h3>
+                        <div class="demo-section">
+                            <h4>完整的登录流程</h4>
+                            <p>包含登录、token存储、用户信息管理</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>用户管理模块</h4>
+                        <pre><code>// store/user.js
+import request from '@/utils/request.js'
+import Storage from '@/utils/storage.js'
+
+export default {
+  namespaced: true,
+  state: {
+    userInfo: Storage.getUserInfo(),
+    token: uni.getStorageSync('token') || '',
+    isLogin: !!uni.getStorageSync('token')
+  },
+  
+  mutations: {
+    SET_USER_INFO(state, userInfo) {
+      state.userInfo = userInfo
+      state.isLogin = true
+      Storage.setUserInfo(userInfo)
+    },
+    
+    SET_TOKEN(state, token) {
+      state.token = token
+      uni.setStorageSync('token', token)
+    },
+    
+    LOGOUT(state) {
+      state.userInfo = null
+      state.token = ''
+      state.isLogin = false
+      Storage.removeUserInfo()
+      uni.removeStorageSync('token')
+    }
+  },
+  
+  actions: {
+    async login({ commit }, { username, password }) {
+      try {
+        uni.showLoading({ title: '登录中...' })
+        
+        const res = await request.post('/login', {
+          username,
+          password
+        })
+        
+        if (res.code === 200) {
+          commit('SET_TOKEN', res.data.token)
+          commit('SET_USER_INFO', res.data.userInfo)
+          
+          uni.showToast({
+            title: '登录成功',
+            icon: 'success'
+          })
+          
+          uni.switchTab({
+            url: '/pages/index/index'
+          })
+        } else {
+          uni.showToast({
+            title: res.message || '登录失败',
+            icon: 'none'
+          })
+        }
+      } catch (error) {
+        uni.showToast({
+          title: '网络错误',
+          icon: 'none'
+        })
+      } finally {
+        uni.hideLoading()
+      }
+    },
+    
+    async getUserInfo({ commit }) {
+      try {
+        const res = await request.get('/user/info')
+        if (res.code === 200) {
+          commit('SET_USER_INFO', res.data)
+        }
+      } catch (error) {
+        console.error('获取用户信息失败:', error)
+      }
+    },
+    
+    logout({ commit }) {
+      commit('LOGOUT')
+      uni.reLaunch({
+        url: '/pages/login/login'
+      })
+    }
+  }
+}
+
+// 登录页面
+&lt;template&gt;
+  &lt;view class="login-container"&gt;
+    &lt;view class="login-form"&gt;
+      &lt;input 
+        v-model="form.username"
+        placeholder="请输入用户名"
+        class="input-field"
+      /&gt;
+      &lt;input 
+        v-model="form.password"
+        type="password"
+        placeholder="请输入密码"
+        class="input-field"
+      /&gt;
+      &lt;button @tap="handleLogin" class="login-btn"&gt;登录&lt;/button&gt;
+    &lt;/view&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+import { mapActions } from 'vuex'
+
+export default {
+  data() {
+    return {
+      form: {
+        username: '',
+        password: ''
+      }
+    }
+  },
+  
+  methods: {
+    ...mapActions('user', ['login']),
+    
+    async handleLogin() {
+      if (!this.form.username || !this.form.password) {
+        uni.showToast({
+          title: '请填写完整信息',
+          icon: 'none'
+        })
+        return
+      }
+      
+      await this.login(this.form)
+    }
+  }
+}
+&lt;/script&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="practice">
+                    <h3>🎯 综合练习项目</h3>
+                    <ol>
+                        <li>创建一个完整的电商小程序首页</li>
+                        <li>实现商品列表的分页加载</li>
+                        <li>添加搜索功能和搜索历史</li>
+                        <li>实现用户登录和购物车功能</li>
+                        <li>使用本地存储保存用户偏好设置</li>
+                        <li>添加网络状态检测和离线提示</li>
+                    </ol>
+                </div>
+            </section>
+
+            <footer>
+                <p>🎉 恭喜完成 UniApp 基础入门！</p>
+                <p>下一章：<a href="../chapter5/index.html">核心开发系列</a></p>
+                <p>&copy; 2024 UniApp 基础入门教程</p>
+            </footer>
+        </div>
+    </main>
+
+    <script src="../main.js"></script>
+</body>
+</html>

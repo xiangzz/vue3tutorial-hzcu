@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.6 &lt;unicloud-db&gt; 组件使用详解</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; max-width: 800px; margin: auto; background-color: #f9f9f9; }
+        h1, h2 { color: #2c3e50; }
+        .code-block { background-color: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        .note { background-color: #e7f3ff; padding: 15px; border-left: 4px solid #2196F3; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <h1>5.6 &lt;unicloud-db&gt; 组件使用详解</h1>
+
+    <h2>什么是 &lt;unicloud-db&gt; 组件？</h2>
+    <p>&lt;unicloud-db&gt; 是对 clientDB 的再封装，通过组件方式直接获取云端数据库数据，无需编写任何 JavaScript 代码。</p>
+
+    <h2>基础用法</h2>
+    <div class="code-block">
+        <template>
+            <unicloud-db 
+                v-slot:default="{data, loading, error, hasMore}"
+                collection="user"
+                where="status=='active'"
+                orderby="created_at desc"
+                getcount
+            >
+                <view v-if="error">{{error.message}}</view>
+                <view v-else-if="loading">加载中...</view>
+                <view v-else>
+                    <view v-for="item in data" :key="item._id">
+                        <text>{{item.name}} - {{item.email}}</text>
+                    </view>
+                    <text>共 {{hasCount}} 条数据</text>
+                </view>
+            </unicloud-db>
+        </template>
+    </div>
+
+    <h2>常用属性</h2>
+    <ul>
+        <li><strong>collection</strong>：集合名称</li>
+        <li><strong>where</strong>：查询条件</li>
+        <li><strong>field</strong>：查询字段</li>
+        <li><strong>orderby</strong>：排序规则</li>
+        <li><strong>page-size</strong>：每页条数</li>
+        <li><strong>page-current</strong>：当前页码</li>
+        <li><strong>getcount</strong>：是否获取总数</li>
+        <li><strong>getone</strong>：是否只获取一条</li>
+    </ul>
+
+    <h2>分页加载示例</h2>
+    <div class="code-block">
+        <template>
+            <unicloud-db 
+                ref="udb"
+                v-slot:default="{data, pagination, loading, hasMore}"
+                collection="article"
+                where="status=='published'"
+                orderby="publish_date desc"
+                page-data="add"
+                :page-size="10"
+                :getcount="true"
+            >
+                <view>
+                    <view v-for="article in data" :key="article._id">
+                        <text>{{article.title}}</text>
+                    </view>
+                    <button 
+                        v-if="hasMore" 
+                        @click="loadMore" 
+                        :loading="loading"
+                    >
+                        {{loading ? '加载中...' : '加载更多'}}
+                    </button>
+                </view>
+            </unicloud-db>
+        </template>
+
+
+    </div>
+
+    <h2>树形数据查询</h2>
+    <div class="code-block">
+        <unicloud-db 
+            v-slot:default="{data}"
+            collection="category"
+            gettree
+            startwith="parent_id==null"
+            limitlevel="3"
+        >
+            <view>
+                <category-tree :data="data"></category-tree>
+            </view>
+        </unicloud-db>
+    </div>
+
+    <h2>事件处理</h2>
+    <div class="code-block">
+        <unicloud-db 
+            collection="user"
+            @load="onDataLoaded"
+            @error="onError"
+        >
+            <!-- 内容 -->
+        </unicloud-db>
+
+        <script>
+        export default {
+            methods: {
+                onDataLoaded(data) {
+                    console.log('数据加载完成', data)
+                },
+                onError(error) {
+                    console.error('加载失败', error)
+                },
+                loadMore() {
+                    this.$refs.udb.loadMore()
+                }
+            }
+        }
+        </script>
+    </div>
+
+    <div class="note">
+        <strong>优势</strong>：使用 &lt;unicloud-db&gt; 组件，列表页面只需 5 行代码，传统方式需要 60+ 行代码。
+    </div>
+</body>
+</html>

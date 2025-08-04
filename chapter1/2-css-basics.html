@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS基础教程 | Vue新手教程</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#intro" class="active">CSS简介</a></li>
+            <li><a href="#integration">引入CSS</a></li>
+            <li><a href="#selectors">核心选择器</a></li>
+            <li><a href="#box-model">盒模型</a></li>
+            <li><a href="#flexbox">Flexbox布局</a></li>
+            <li><a href="#practice">综合练习</a></li>
+        </ul>
+    </nav>
+    <main class="content">
+        <header>
+            <div class="container">
+                <h1>CSS基础教程</h1>
+                <p>为网页添加样式，让内容焕发生机</p>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="card" id="intro">
+                <h2>什么是CSS？</h2>
+                <p>CSS（Cascading Style Sheets）意为层叠样式表，它是用来为结构化文档（如HTML）添加样式的计算机语言。CSS负责网页的"颜值担当"，控制着页面的布局、颜色、字体等一切视觉表现。</p>
+                
+                <h3>CSS的神奇魔力：从朴素到精美</h3>
+                <p>让我们通过一个简单的例子，看看CSS是如何像"换皮肤"一样改变网页外观的：</p>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h4>没有CSS的朴素HTML</h4>
+                        <div style="border: 1px solid #ccc; padding: 20px; background: #f9f9f9;">
+                            <h1>欢迎来到我的网站</h1>
+                            <p>这是一个没有CSS样式的网页，看起来是不是很朴素？</p>
+                            <button>点击我</button>
+                            <ul>
+                                <li>列表项1</li>
+                                <li>列表项2</li>
+                                <li>列表项3</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="example-output">
+                        <h4>加上CSS后的精美效果</h4>
+                        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 10px; color: white;">
+                            <h1 style="font-family: 'Arial', sans-serif; text-align: center; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">欢迎来到我的网站</h1>
+                            <p style="font-size: 18px; line-height: 1.6; text-align: center; margin-bottom: 20px;">这是一个经过CSS美化的网页，是不是瞬间高大上了？</p>
+                            <div style="text-align: center;">
+                                <button style="background: #ff6b6b; color: white; border: none; padding: 12px 24px; border-radius: 25px; font-size: 16px; cursor: pointer; transition: transform 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">点击我</button>
+                            </div>
+                            <ul style="list-style: none; padding: 0; margin-top: 20px;">
+                                <li style="background: rgba(255,255,255,0.1); margin: 5px 0; padding: 10px; border-radius: 5px;">✨ 列表项1</li>
+                                <li style="background: rgba(255,255,255,0.1); margin: 5px 0; padding: 10px; border-radius: 5px;">✨ 列表项2</li>
+                                <li style="background: rgba(255,255,255,0.1); margin: 5px 0; padding: 10px; border-radius: 5px;">✨ 列表项3</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="example-code">
+                    <div class="code-header">
+                        <h4>朴素HTML代码</h4>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>&lt;h1&gt;欢迎来到我的网站&lt;/h1&gt;
+&lt;p&gt;这是一个没有CSS样式的网页&lt;/p&gt;
+&lt;button&gt;点击我&lt;/button&gt;
+&lt;ul&gt;
+  &lt;li&gt;列表项1&lt;/li&gt;
+  &lt;li&gt;列表项2&lt;/li&gt;
+  &lt;li&gt;列表项3&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                </div>
+                
+                <div class="example-code">
+                    <div class="code-header">
+                        <h4>CSS美化代码</h4>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>/* 背景渐变 */
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* 标题样式 */
+h1 {
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* 按钮美化 */
+button {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.3s;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* 列表项美化 */
+li {
+  background: rgba(255,255,255,0.1);
+  margin: 5px 0;
+  padding: 10px;
+  border-radius: 5px;
+  list-style: none;
+}</code></pre>
+                </div>
+                
+                <div class="tip-box">
+                    <p><strong>💡 CSS就像换皮肤一样简单！</strong></p>
+                    <p>想象一下，HTML就像是一栋房子的骨架，而CSS就是房子的装修和装饰。你可以随时更换不同的"装修风格"：</p>
+                    <ul>
+                        <li>🎨 改变颜色就像换墙纸</li>
+                        <li>📏 调整间距就像重新摆放家具</li>
+                        <li>✨ 添加动画就像安装智能灯光</li>
+                        <li>🎯 修改布局就像重新设计房间格局</li>
+                    </ul>
+                    <p>最重要的是，这些改变不会影响HTML的结构，只是让内容以不同的方式呈现给用户！</p>
+                </div>
+                
+                <div class="vue-hint">
+                    <h4>与Vue的关系</h4>
+                    <p>在Vue中，我们既可以编写传统的CSS，也可以使用更强大的作用域CSS（Scoped CSS）或CSS模块，来确保组件的样式不会相互污染。</p>
+                    <pre><code>&lt;style scoped&gt;
+/* 这里的CSS只作用于当前组件 */
+.button {
+  background: var(--primary);
+}
+&lt;/style&gt;</code></pre>
+                </div>
+            </div>
+
+            <div class="card" id="integration">
+                <h2>如何引入CSS？</h2>
+                <p>将CSS应用到HTML有三种主要方式：</p>
+                
+                <div class="example-container">
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>外部样式表（推荐）</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>&lt;!-- 在HTML的&lt;head&gt;中 --&gt;
+&lt;link rel="stylesheet" href="styles.css"&gt;</code></pre>
+                    </div>
+                    
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>内部样式表</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>&lt;head&gt;
+  &lt;style&gt;
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+                    </div>
+                    
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>内联样式（不推荐）</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>&lt;h1 style="color: blue; font-size: 24px;"&gt;
+  内联样式标题
+&lt;/h1&gt;</code></pre>
+                    </div>
+                </div>
+                
+                <div class="tag-info">
+                    <h4>引入方式比较：</h4>
+                    <ul>
+                        <li><strong>外部样式表</strong>：CSS保存在独立文件中，易于维护，可复用</li>
+                        <li><strong>内部样式表</strong>：适用于单页面样式，无需额外HTTP请求</li>
+                        <li><strong>内联样式</strong>：优先级最高，但难以维护，应避免使用</li>
+                    </ul>
+                </div>
+                
+                <div class="tip-box">
+                    <p><strong>最佳实践：</strong> 对于大型项目，使用外部样式表；对于小型单页应用，内部样式表也是不错的选择。</p>
+                </div>
+            </div>
+
+            <div class="card" id="selectors">
+                <h2>核心选择器</h2>
+                <p>选择器是CSS的灵魂，它能帮助我们"选中"想要施加样式的HTML元素。掌握各种选择器是写出高效CSS的关键！</p>
+                
+                <h3>基础选择器</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>选择器类型</th>
+                            <th>示例</th>
+                            <th>描述</th>
+                            <th>使用场景</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>元素选择器</strong></td>
+                            <td><code>p { color: grey; }</code></td>
+                            <td>选择所有 <code>&lt;p&gt;</code> 元素</td>
+                            <td>全局样式设置</td>
+                        </tr>
+                        <tr>
+                            <td><strong>类选择器</strong></td>
+                            <td><code>.highlight { background: yellow; }</code></td>
+                            <td>选择所有 <code>class="highlight"</code> 的元素</td>
+                            <td>可复用样式组件</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ID选择器</strong></td>
+                            <td><code>#logo { font-size: 24px; }</code></td>
+                            <td>选择 <code>id="logo"</code> 的元素（页面唯一）</td>
+                            <td>特定元素样式</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>高级选择器</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>选择器类型</th>
+                            <th>示例</th>
+                            <th>描述</th>
+                            <th>实战技巧</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>后代选择器</strong></td>
+                            <td><code>.card p { line-height: 1.8; }</code></td>
+                            <td>选择所有在 <code>.card</code> 内部的 <code>&lt;p&gt;</code></td>
+                            <td>组件内部样式隔离</td>
+                        </tr>
+                        <tr>
+                            <td><strong>子选择器</strong></td>
+                            <td><code>ul > li { margin: 5px; }</code></td>
+                            <td>只选择直接子元素</td>
+                            <td>避免样式渗透到嵌套元素</td>
+                        </tr>
+                        <tr>
+                            <td><strong>相邻兄弟选择器</strong></td>
+                            <td><code>h1 + p { margin-top: 0; }</code></td>
+                            <td>选择紧跟在h1后的p元素</td>
+                            <td>精确控制元素间距</td>
+                        </tr>
+                        <tr>
+                            <td><strong>通用兄弟选择器</strong></td>
+                            <td><code>h1 ~ p { color: #666; }</code></td>
+                            <td>选择h1后的所有兄弟p元素</td>
+                            <td>批量设置相关元素样式</td>
+                        </tr>
+                        <tr>
+                            <td><strong>伪类选择器</strong></td>
+                            <td><code>a:hover { color: red; }</code></td>
+                            <td>选择鼠标悬停的链接</td>
+                            <td>交互效果</td>
+                        </tr>
+                        <tr>
+                            <td><strong>属性选择器</strong></td>
+                            <td><code>input[type="text"] { border: 1px solid #ccc; }</code></td>
+                            <td>选择特定属性的元素</td>
+                            <td>表单元素样式</td>
+                        </tr>
+                        <tr>
+                            <td><strong>属性包含选择器</strong></td>
+                            <td><code>[class*="btn-"] { padding: 10px; }</code></td>
+                            <td>选择class包含"btn-"的元素</td>
+                            <td>批量设置按钮样式</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>实战选择器组合</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <h4>实际场景演示</h4>
+                        <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px;">
+                            <ul class="nav-menu">
+                                <li class="active"><a href="#">首页</a></li>
+                                <li><a href="#" class="highlight">产品</a></li>
+                                <li><a href="#">关于我们</a></li>
+                                <li class="disabled"><a href="#">联系</a></li>
+                            </ul>
+                            <div class="content">
+                                <h2>文章标题</h2>
+                                <p>这是第一段文字</p>
+                                <p>这是第二段文字</p>
+                                <button class="btn-primary">主要按钮</button>
+                                <button class="btn-secondary">次要按钮</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>导航菜单样式</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>/* 导航菜单整体样式 */
+.nav-menu {
+  list-style: none;
+  padding: 0;
+}
+
+/* 导航项样式 */
+.nav-menu li {
+  display: inline-block;
+  margin-right: 20px;
+}
+
+/* 当前激活项 */
+.nav-menu li.active a {
+  color: #007bff;
+  font-weight: bold;
+}
+
+/* 高亮链接 */
+.nav-menu a.highlight {
+  background: yellow;
+  padding: 5px 10px;
+}
+
+/* 禁用状态 */
+.nav-menu li.disabled a {
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+/* 内容区域样式 */
+.content h2 + p {
+  font-size: 18px;
+  color: #333;
+}
+
+/* 按钮样式 */
+[class*="btn-"] {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #007bff;
+  color: white;
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>选择器优先级实战</h3>
+                <div class="example-container">
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>优先级规则</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>/* 优先级从低到高 */
+
+/* 1. 元素选择器 (0,0,1) */
+p { color: black; }
+
+/* 2. 类选择器 (0,1,0) */
+.text { color: blue; }
+
+/* 3. ID选择器 (1,0,0) */
+#title { color: red; }
+
+/* 4. 内联样式 (1,0,0,0) */
+/* <p style="color: green;">内联样式</p> */
+
+/* 5. !important (最高优先级) */
+p { color: purple !important; }
+
+/* 组合选择器优先级累加 */
+.container .text.highlight { color: orange; } /* (0,2,1) */</code></pre>
+                    </div>
+                    
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>Vue中的作用域选择器</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>&lt;style scoped&gt;
+/* 只作用于当前组件 */
+.card {
+  border: 1px solid #ddd;
+}
+
+/* 深度选择器，影响子组件 */
+.card >>> .child-component {
+  color: red;
+}
+
+/* 或者使用 ::v-deep */
+.card::v-deep .child-component {
+  color: blue;
+}
+&lt;/style&gt;</code></pre>
+                    </div>
+                </div>
+                
+                <div class="tip-box">
+                    <p><strong>💡 选择器最佳实践</strong></p>
+                    <ul>
+                        <li><strong>避免过度嵌套</strong>：选择器层级不要超过3层</li>
+                        <li><strong>使用语义化类名</strong>：如 <code>.btn-primary</code> 而不是 <code>.red-button</code></li>
+                        <li><strong>模块化思维</strong>：为可复用组件创建独立类名</li>
+                        <li><strong>BEM命名法</strong>：使用 <code>block__element--modifier</code> 格式</li>
+                    </ul>
+                </div>
+                
+                <div class="vue-hint">
+                    <h4>Vue中的选择器技巧</h4>
+                    <p>在Vue单文件组件中，合理使用选择器可以提高代码可维护性：</p>
+                    <ul>
+                        <li><strong>Scoped CSS</strong>：避免样式冲突</li>
+                        <li><strong>CSS Modules</strong>：自动生成唯一类名</li>
+                        <li><strong>深度选择器</strong>：影响子组件样式</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" id="box-model">
+                <h2>CSS盒模型</h2>
+                <p>每个HTML元素都可以看作一个矩形的盒子。盒模型描述了这些盒子是如何由四个部分组成的：内容（content）、内边距（padding）、边框（border）和外边距（margin）。</p>
+                
+                <div class="box-model-demo">
+                    <div class="box-model-container">
+                        <div class="box-model-margin">
+                            <div class="box-model-label" style="top: -25px; left: 50%; transform: translateX(-50%);">margin</div>
+                        </div>
+                        <div class="box-model-border">
+                            <div class="box-model-label" style="top: -15px; left: 50%; transform: translateX(-50%);">border</div>
+                        </div>
+                        <div class="box-model-padding">
+                            <div class="box-model-label" style="top: -15px; left: 50%; transform: translateX(-50%);">padding</div>
+                        </div>
+                        <div class="box-model-content">Content</div>
+                        <div class="box-model-label" style="top: 50%; left: 50%; transform: translate(-50%, -50%);">content</div>
+                    </div>
+                </div>
+                
+                <div class="example-container">
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>盒模型CSS</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>.box {
+  /* 内容区域尺寸 */
+  width: 200px;
+  height: 100px;
+  
+  /* 内边距 */
+  padding: 20px;
+  
+  /* 边框 */
+  border: 10px solid #ff9800;
+  
+  /* 外边距 */
+  margin: 30px;
+  
+  /* 背景色 */
+  background-color: #e3f2fd;
+  
+  /* 更符合直觉的盒模型 */
+  box-sizing: border-box;
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="tip-box">
+                    <p><strong>提示：</strong> 默认情况下，<code>width</code> 和 <code>height</code> 只设置内容区域的大小。使用 <code>box-sizing: border-box;</code> 可以让 <code>width</code> 和 <code>height</code> 包含内边距和边框，这通常更符合直觉。</p>
+                </div>
+                
+                <div class="vue-hint">
+                    <h4>Vue中的盒模型</h4>
+                    <p>在Vue组件中，建议在全局或组件样式中设置：</p>
+                    <pre><code>* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}</code></pre>
+                    <p>这样能确保所有元素使用一致的盒模型，避免布局问题。</p>
+                </div>
+            </div>
+
+            <div class="card" id="flexbox">
+                <h2>Flexbox弹性布局</h2>
+                <p>Flexbox是现代CSS中用于构建一维布局的强大工具。它能轻松实现元素的对齐、分布和排序。</p>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <div class="flexbox-demo">
+                            <div class="flex-item">项目1</div>
+                            <div class="flex-item">项目2</div>
+                            <div class="flex-item">项目3</div>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>Flexbox CSS</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>.container {
+  display: flex; /* 声明为Flex容器 */
+  justify-content: space-around; /* 主轴对齐 */
+  align-items: center; /* 交叉轴对齐 */
+  gap: 10px; /* 项目间距 */
+}
+
+.item {
+  /* 项目可伸缩 */
+  flex: 1;
+  
+  /* 内容居中 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}</code></pre>
+                    </div>
+                </div>
+                
+                <h3>更多弹性布局策略</h3>
+                <p>以下展示不同flex-direction和justify-content的示例。</p>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h4>flex-direction: column</h4>
+                        <div class="flexbox-demo" style="flex-direction: column; height: 200px;">
+                            <div class="flex-item">项目1</div>
+                            <div class="flex-item">项目2</div>
+                            <div class="flex-item">项目3</div>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>Column布局代码</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>.flexbox-demo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h4>justify-content: center</h4>
+                        <div class="flexbox-demo" style="justify-content: center;">
+                            <div class="flex-item">项目1</div>
+                            <div class="flex-item">项目2</div>
+                            <div class="flex-item">项目3</div>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>居中对齐代码</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>.flexbox-demo {
+  display: flex;
+  justify-content: center;
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h4>flex-wrap: wrap</h4>
+                        <div class="flexbox-demo" style="flex-wrap: wrap;">
+                            <div class="flex-item">项目1</div>
+                            <div class="flex-item">项目2</div>
+                            <div class="flex-item">项目3</div>
+                            <div class="flex-item">项目4</div>
+                            <div class="flex-item">项目5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>换行布局代码</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>.flexbox-demo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="tag-info">
+                    <h4>常用Flexbox属性:</h4>
+                    <ul>
+                        <li><code>display: flex;</code>: 启用Flexbox布局</li>
+                        <li><code>flex-direction</code>: 设置主轴方向 (<code>row</code> | <code>column</code>)</li>
+                        <li><code>justify-content</code>: 控制项目在主轴上的对齐方式</li>
+                        <li><code>align-items</code>: 控制项目在交叉轴上的对齐方式</li>
+                        <li><code>flex-wrap</code>: 控制项目是否换行 (<code>wrap</code> | <code>nowrap</code>)</li>
+                        <li><code>flex-grow</code>: 定义项目的放大比例</li>
+                        <li><code>gap</code>: 设置项目之间的间距</li>
+                    </ul>
+                </div>
+                
+                <div class="tip-box">
+                    <p><strong>Flexbox布局技巧：</strong></p>
+                    <ul>
+                        <li>使用 <code>flex: 1</code> 让项目平均分配空间</li>
+                        <li>组合使用 <code>justify-content: center</code> 和 <code>align-items: center</code> 实现完美居中</li>
+                        <li>使用 <code>flex-wrap: wrap</code> 创建响应式布局</li>
+                        <li>通过 <code>order</code> 属性改变项目显示顺序</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="practice" id="practice">
+                <h3>综合练习</h3>
+                <p>现在，尝试运用今天学到的知识，完成下面的小任务：</p>
+                
+                <ol>
+                    <li>创建一个新的HTML文件</li>
+                    <li>在文件中创建一个 <code>&lt;div&gt;</code> 元素，并给它一个 <code>card</code> 的类名</li>
+                    <li>在内部样式表中，为 <code>.card</code> 类添加样式：
+                        <ul>
+                            <li>宽度为300px</li>
+                            <li>添加1px的灰色实线边框</li>
+                            <li>15px的内边距</li>
+                            <li>圆角效果</li>
+                            <li>柔和的背景色</li>
+                        </ul>
+                    </li>
+                    <li>在卡片内部：
+                        <ul>
+                            <li>添加一个 <code>&lt;h3&gt;</code> 标题并设置颜色</li>
+                            <li>添加一个 <code>&lt;p&gt;</code> 段落并设置行高</li>
+                            <li>添加一个按钮并添加悬停效果</li>
+                        </ul>
+                    </li>
+                    <li>（挑战）尝试让卡片在鼠标悬停时，显示一个轻微的阴影效果</li>
+                </ol>
+                
+                <div class="example-code">
+                    <div class="code-header">
+                        <h4>练习模板代码</h4>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;CSS练习&lt;/title&gt;
+  &lt;style&gt;
+    .card {
+      width: 300px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      background-color: #f9f9f9;
+      margin: 20px auto;
+      transition: box-shadow 0.3s ease;
+    }
+    
+    .card:hover {
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .card h3 {
+      color: #3498db;
+      margin-bottom: 10px;
+    }
+    
+    .card p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    
+    .card button {
+      background: #42b983;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .card button:hover {
+      background: #359b6e;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="card"&gt;
+    &lt;h3&gt;卡片标题&lt;/h3&gt;
+    &lt;p&gt;这是一张样式化的卡片，展示了CSS的各种特性。&lt;/p&gt;
+    &lt;button&gt;点击我&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+                
+                <p>完成后，将文件保存为 <code>card.html</code> 并在浏览器中打开查看效果。</p>
+            </div>
+        </div>
+
+        <footer>
+            <div class="container">
+                <p>Vue 3 新手教程 - CSS基础篇 | 为网页添加美观的样式</p>
+                <p>© 2023 前端开发学习资源</p>
+            </div>
+        </footer>
+
+        <script src="../main.js" defer></script>
+    </main>
+</body>
+</html>

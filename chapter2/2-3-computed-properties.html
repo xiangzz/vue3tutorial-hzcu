@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 3 教程 - 计算属性</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Vue 3 教程</h1>
+        <nav>
+            <a href="../index.html">目录</a>
+        </nav>
+    </header>
+    <main>
+        <h2>第二章：Vue 核心概念</h2>
+        <h3>2.3 计算属性</h3>
+        
+        <section id="app">
+            <h4>什么是计算属性？</h4>
+            <p>模板内的表达式非常便利，但它们的设计初衷是用于简单运算的。在模板中放入太多的逻辑会让模板过重且难以维护。这就是为什么对于任何复杂逻辑，你都应当使用<strong>计算属性</strong>。</p>
+
+            <h4>基础示例</h4>
+            <p>假设我们有一个包含多本书的对象数组，我们想根据作者是否写了书来显示不同的消息：</p>
+            <div id="computed-example">
+                <p>作者有书吗？</p>
+                <span>{{ author.hasBooks ? 'Yes' : 'No' }}</span>
+                <p>Published Books: {{ publishedBooksMessage }}</p>
+            </div>
+
+            <h4>计算属性 vs. 方法</h4>
+            <p>你可能已经注意到我们可以通过在表达式中调用一个方法来达到同样的效果。然而，不同之处在于<strong>计算属性是基于它们的响应式依赖进行缓存的</strong>。只在相关响应式依赖发生改变时它们才会重新求值。这就意味着只要 `author.books` 还没有发生改变，多次访问 `publishedBooksMessage` 计算属性会立即返回之前的计算结果，而不必再次执行函数。</p>
+
+        </section>
+
+    </main>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    author: {
+                        name: 'John Doe',
+                        books: [
+                            'Vue 2 - Advanced Guide',
+                            'Vue 3 - Basic Guide',
+                            'Vue 4 - The Mystery'
+                        ]
+                    }
+                }
+            },
+            computed: {
+                publishedBooksMessage() {
+                    return this.author.books.length > 0 ? 'Yes' : 'No'
+                }
+            }
+        }).mount('#computed-example');
+    </script>
+</body>
+</html>

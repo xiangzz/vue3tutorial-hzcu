@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 3 教程 - 侦听器</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Vue 3 教程</h1>
+        <nav>
+            <a href="../index.html">目录</a>
+        </nav>
+    </header>
+    <main>
+        <h2>第二章：Vue 核心概念</h2>
+        <h3>2.4 侦听器</h3>
+        
+        <section id="app">
+            <h4>什么是侦听器？</h4>
+            <p>虽然计算属性在大多数情况下更合适，但有时也需要一个自定义的侦听器。这就是为什么 Vue 通过 `watch` 选项提供了一个更通用的方法，来响应数据的变化。当你需要在数据变化时执行异步或开销较大的操作时，这个方式是最有用的。</p>
+
+            <h4>基础示例</h4>
+            <p>下面这个例子中，我们使用 `watch` 选项来执行一个异步操作，限制我们执行该操作的频率，并在我们得到最终结果前，给用户一个反馈。</p>
+            <div id="watch-example">
+                <p>
+                    问一个是非问题：
+                    <input v-model="question" />
+                </p>
+                <p>{{ answer }}</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    question: '',
+                    answer: '问题通常包含一个问号。;-)'
+                }
+            },
+            watch: {
+                // whenever question changes, this function will run
+                question(newQuestion, oldQuestion) {
+                    if (newQuestion.indexOf('?') > -1) {
+                        this.getAnswer()
+                    }
+                }
+            },
+            methods: {
+                async getAnswer() {
+                    this.answer = '思考中...'
+                    try {
+                        const res = await fetch('https://yesno.wtf/api')
+                        this.answer = (await res.json()).answer
+                    } catch (error) {
+                        this.answer = '错误！无法访问API。' + error
+                    }
+                }
+            }
+        }).mount('#watch-example');
+    </script>
+</body>
+</html>

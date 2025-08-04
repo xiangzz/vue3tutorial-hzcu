@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 3 教程 - 使用 Props 传递数据</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Vue 3 教程</h1>
+        <nav>
+            <a href="../index.html">目录</a>
+        </nav>
+    </header>
+    <main>
+        <h2>第三章：组件化开发</h2>
+        <h3>3.2 使用 Props 传递数据</h3>
+        
+        <section>
+            <h4>什么是 Props？</h4>
+            <p>Props (Properties) 是你可以在组件上注册的一些自定义 attribute。当一个值传递给一个 prop attribute 的时候，它就变成了那个组件实例的一个 property。</p>
+            <p>这允许我们从父组件向子组件传递数据。子组件应该使用 `props` 选项来声明它所期望接收的数据。</p>
+        </section>
+
+        <section>
+            <h4>Props 示例</h4>
+            <p>下面是一个博客文章组件的例子，它接收一个 `title` prop。</p>
+            <div id="app">
+                <blog-post title="My journey with Vue"></blog-post>
+                <blog-post title="Blogging with Vue"></blog-post>
+                <blog-post title="Why Vue is so fun"></blog-post>
+            </div>
+
+            <script>
+                const app = Vue.createApp({});
+
+                app.component('blog-post', {
+                    props: ['title'],
+                    template: '<h4>{{ title }}</h4>'
+                });
+
+                app.mount('#app');
+            </script>
+        </section>
+
+    </main>
+</body>
+</html>

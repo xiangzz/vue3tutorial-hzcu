@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML基础教程 | Vue新手教程</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li><a href="#intro" class="active">HTML简介</a></li>
+            <li><a href="#structure">文档结构</a></li>
+            <li><a href="#common-tags">常用标签</a></li>
+            <li><a href="#semantic">语义化标签</a></li>
+            <li><a href="#forms">表单元素</a></li>
+            <li><a href="#practice">综合练习</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header>
+            <h1>HTML 基础入门</h1>
+            <p>欢迎来到HTML基础教程。在这里，你将学习到构建网页所需的基本知识。</p>
+        </header>
+        <div class="container">
+            <div class="card" id="intro">
+                <h2>什么是HTML？</h2>
+                <p>HTML（HyperText Markup Language）是构建网页内容的"骨架"。它由一系列<strong>元素（elements）</strong>组成，这些元素用于定义网页的结构和内容。
+                </p>
+
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>HTML元素示例</h3>
+                        <p>这是一个段落，包含一个<a href="#">链接</a>。</p>
+                        <ul>
+                            <li>列表项 1</li>
+                            <li>列表项 2</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>HTML代码</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>&lt;h3&gt;HTML元素示例&lt;/h3&gt;
+&lt;p&gt;这是一个段落，包含一个&lt;a href="#"&gt;链接&lt;/a&gt;。&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;列表项 1&lt;/li&gt;
+  &lt;li&gt;列表项 2&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="tag-info">
+                    <h4>HTML的基本概念：</h4>
+                    <ul>
+                        <li><strong>标签（Tags）</strong>：由尖括号包围的关键词，如 <code>&lt;p&gt;</code>、<code>&lt;div&gt;</code></li>
+                        <li><strong>元素（Elements）</strong>：开始标签 + 内容 + 结束标签</li>
+                        <li><strong>属性（Attributes）</strong>：提供元素的额外信息，如 <code>href="https://example.com"</code></li>
+                        <li><strong>嵌套结构</strong>：元素可以包含其他元素，形成树状结构</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" id="structure">
+                <h2>HTML文档基本结构</h2>
+                <p>每个HTML文档都有固定的基本结构：</p>
+
+                <div class="example-container">
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>HTML文档结构</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;页面标题&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- 页面内容 --&gt;
+  &lt;h1&gt;我的第一个网页&lt;/h1&gt;
+  &lt;p&gt;欢迎学习HTML！&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="tag-info">
+                    <h4>关键组成部分：</h4>
+                    <ul>
+                        <li><code>&lt;!DOCTYPE html&gt;</code>：声明文档类型为HTML5</li>
+                        <li><code>&lt;html&gt;</code>：根元素，包含整个HTML文档</li>
+                        <li><code>&lt;head&gt;</code>：包含元数据（字符集、视口设置等）和页面标题</li>
+                        <li><code>&lt;body&gt;</code>：包含所有可见的页面内容</li>
+                        <li><code>&lt;meta charset="UTF-8"&gt;</code>：设置文档字符编码</li>
+                        <li><code>&lt;title&gt;</code>：定义浏览器标签页上显示的标题</li>
+                    </ul>
+                </div>
+
+                <div class="tip-box">
+                    <p><strong>最佳实践：</strong> 始终在 <code>&lt;html&gt;</code> 标签中设置 <code>lang</code> 属性（如
+                        <code>lang="zh-CN"</code>），这对屏幕阅读器和SEO非常重要。
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" id="common-tags">
+                <h2>常用HTML标签</h2>
+                <p>以下是最常用的HTML标签及其用途：</p>
+
+                <h3>文本内容标签</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <h1>一级标题</h1>
+                        <h2>二级标题</h2>
+                        <h3>三级标题</h3>
+                        <p>这是一个段落，<strong>强调文本</strong>，<em>斜体文本</em>，以及<span
+                                style="color: var(--primary)">自定义样式的文本</span>。
+                        </p>
+                        <blockquote>这是一个引用块，用于突出显示重要内容。</blockquote>
+                    </div>
+
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>HTML代码</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>&lt;h1&gt;一级标题&lt;/h1&gt;
+&lt;h2&gt;二级标题&lt;/h2&gt;
+&lt;h3&gt;三级标题&lt;/h3&gt;
+&lt;p&gt;这是一个段落，&lt;strong&gt;强调文本&lt;/strong&gt;，&lt;em&gt;斜体文本&lt;/em&gt;，
+以及&lt;span style="color: #42b983"&gt;自定义样式的文本&lt;/span&gt;。&lt;/p&gt;
+&lt;blockquote&gt;这是一个引用块，用于突出显示重要内容。&lt;/blockquote&gt;</code></pre>
+                    </div>
+                </div>
+
+                <h3>列表标签</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <h4>无序列表</h4>
+                        <ul>
+                            <li>列表项 1</li>
+                            <li>列表项 2
+                                <ul>
+                                    <li>嵌套项 1</li>
+                                    <li>嵌套项 2</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <h4>有序列表</h4>
+                        <ol>
+                            <li>第一步</li>
+                            <li>第二步</li>
+                            <li>第三步</li>
+                        </ol>
+                    </div>
+
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>HTML代码</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>&lt;h4&gt;无序列表&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;列表项 1&lt;/li&gt;
+  &lt;li&gt;列表项 2
+    &lt;ul&gt;
+      &lt;li&gt;嵌套项 1&lt;/li&gt;
+      &lt;li&gt;嵌套项 2&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4&gt;有序列表&lt;/h4&gt;
+&lt;ol&gt;
+  &lt;li&gt;第一步&lt;/li&gt;
+  &lt;li&gt;第二步&lt;/li&gt;
+  &lt;li&gt;第三步&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                    </div>
+                </div>
+
+                <h3>媒体标签</h3>
+                <div class="example-container">
+                    <div class="example-output">
+                        <h4>图片示例</h4>
+                        <img src="https://vuejs.org/images/logo.png" alt="Vue.js Logo" style="max-width: 150px;">
+                        <p>图片描述：Vue.js官方Logo</p>
+
+                        <h4>视频示例</h4>
+                        <div style="background: #eee; padding: 20px; text-align: center;">
+                            <p>视频播放器占位符</p>
+                            <small>(实际使用 &lt;video&gt; 标签)</small>
+                        </div>
+                    </div>
+
+                    <div class="example-code">
+                        <div class="code-header">
+                            <h4>HTML代码</h4>
+                            <button class="copy-btn">复制代码</button>
+                        </div>
+                        <pre><code>&lt;!-- 图片 --&gt;
+&lt;img src="vue-logo.png" alt="Vue.js Logo" width="150"&gt;
+&lt;p&gt;图片描述：Vue.js官方Logo&lt;/p&gt;
+
+&lt;!-- 视频 --&gt;
+&lt;video width="400" controls&gt;
+  &lt;source src="movie.mp4" type="video/mp4"&gt;
+  您的浏览器不支持视频标签。
+&lt;/video&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="tag-info">
+                    <h4>重要提示：</h4>
+                    <ul>
+                        <li>始终为 <code>&lt;img&gt;</code> 标签提供 <code>alt</code> 属性，这对可访问性和SEO至关重要</li>
+                        <li>使用 <code>&lt;figure&gt;</code> 和 <code>&lt;figcaption&gt;</code> 包裹图片和标题</li>
+                        <li>视频应包含多个源格式（mp4, webm）以确保浏览器兼容性</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" id="semantic">
+                <h2>HTML5语义化标签</h2>
+                <p>语义化标签让HTML结构更清晰，提高可访问性和SEO效果。</p>
+
+                <div class="semantic-comparison">
+                    <div class="semantic-box good">
+                        <h3>语义化结构 ✅</h3>
+                        <pre style="background: #f0f9f0; padding: 15px; border-radius: 5px;"><code>&lt;header&gt;
+  &lt;h1&gt;网站标题&lt;/h1&gt;
+  &lt;nav&gt;...&lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;文章标题&lt;/h2&gt;
+    &lt;p&gt;文章内容...&lt;/p&gt;
+  &lt;/article&gt;
+  
+  &lt;aside&gt;
+    &lt;h3&gt;相关链接&lt;/h3&gt;
+    &lt;ul&gt;...&lt;/ul&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;版权信息&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+                    </div>
+
+                    <div class="semantic-box bad">
+                        <h3>非语义化结构 ❌</h3>
+                        <pre style="background: #fef0f0; padding: 15px; border-radius: 5px;"><code>&lt;div id="header"&gt;
+  &lt;div class="title"&gt;网站标题&lt;/div&gt;
+  &lt;div class="nav"&gt;...&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div id="main"&gt;
+  &lt;div class="content"&gt;
+    &lt;div class="title"&gt;文章标题&lt;/div&gt;
+    &lt;div&gt;文章内容...&lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="sidebar"&gt;
+    &lt;div class="title"&gt;相关链接&lt;/div&gt;
+    &lt;ul&gt;...&lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div id="footer"&gt;
+  &lt;div&gt;版权信息&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                    </div>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>标签</th>
+                            <th>描述</th>
+                            <th>使用场景</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>&lt;header&gt;</code></td>
+                            <td>文档或区域的页眉</td>
+                            <td>网站标题、logo、导航</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;nav&gt;</code></td>
+                            <td>导航链接区域</td>
+                            <td>主导航菜单、侧边栏导航</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;main&gt;</code></td>
+                            <td>文档主要内容</td>
+                            <td>页面核心内容区域</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;article&gt;</code></td>
+                            <td>独立的自包含内容</td>
+                            <td>博客文章、新闻故事、论坛帖子</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;section&gt;</code></td>
+                            <td>文档中的一个区块</td>
+                            <td>章节、带标题的内容区域</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;aside&gt;</code></td>
+                            <td>与主要内容间接相关</td>
+                            <td>侧边栏、引用框、广告</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;footer&gt;</code></td>
+                            <td>文档或区域的页脚</td>
+                            <td>版权信息、联系方式、相关链接</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="tip-box">
+                    <p><strong>为什么使用语义化标签？</strong></p>
+                    <ul>
+                        <li>提高可访问性：屏幕阅读器可以更好地理解页面结构</li>
+                        <li>改善SEO：搜索引擎更易理解内容重要性</li>
+                        <li>代码可读性：开发者更容易理解页面结构</li>
+                        <li>未来兼容性：符合HTML5标准，确保长期可用性</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" id="forms">
+                <h2>表单元素</h2>
+                <p>表单用于收集用户输入，是交互式网页的核心组件。</p>
+
+                <div class="form-container">
+                    <form id="example-form">
+                        <div class="form-group">
+                            <label for="username">用户名：</label>
+                            <input type="text" id="username" name="username" placeholder="请输入用户名">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">电子邮箱：</label>
+                            <input type="email" id="email" name="email" placeholder="example@domain.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label>选择框架：</label>
+                            <div>
+                                <input type="radio" id="vue" name="framework" value="vue">
+                                <label for="vue" style="display: inline;">Vue.js</label>
+                            </div>
+                            <div>
+                                <input type="radio" id="react" name="framework" value="react">
+                                <label for="react" style="display: inline;">React</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>掌握技能：</label>
+                            <div>
+                                <input type="checkbox" id="html" name="skills" value="html">
+                                <label for="html" style="display: inline;">HTML</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="css" name="skills" value="css">
+                                <label for="css" style="display: inline;">CSS</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="js" name="skills" value="js">
+                                <label for="js" style="display: inline;">JavaScript</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experience">学习经验：</label>
+                            <select id="experience" name="experience">
+                                <option value="">--请选择--</option>
+                                <option value="beginner">初学者</option>
+                                <option value="intermediate">中级</option>
+                                <option value="advanced">高级</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">留言：</label>
+                            <textarea id="message" name="message" rows="4" placeholder="请在此输入您的留言..."></textarea>
+                        </div>
+
+                        <button type="submit">提交表单</button>
+                    </form>
+                </div>
+
+                <div class="example-code">
+                    <div class="code-header">
+                        <h4>表单HTML代码</h4>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>&lt;form id="example-form"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label for="username"&gt;用户名：&lt;/label&gt;
+    &lt;input type="text" id="username" name="username" placeholder="请输入用户名"&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="form-group"&gt;
+    &lt;label for="email"&gt;电子邮箱：&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" placeholder="example@domain.com"&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- 其他表单字段 --&gt;
+  
+  &lt;button type="submit"&gt;提交表单&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                </div>
+
+                <div class="tag-info">
+                    <h4>表单元素详解：</h4>
+                    <ul>
+                        <li><code>&lt;form&gt;</code>：定义表单容器，包含所有表单元素</li>
+                        <li><code>&lt;label&gt;</code>：为表单控件提供标签（提高可访问性）</li>
+                        <li><code>&lt;input&gt;</code>：通用输入字段（多种类型）</li>
+                        <li><code>&lt;textarea&gt;</code>：多行文本输入</li>
+                        <li><code>&lt;select&gt;</code>：下拉选择框</li>
+                        <li><code>&lt;button&gt;</code>：可点击按钮</li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+            <div class="practice" id="practice">
+                <h3>动手练习</h3>
+                <p>创建一个简单的个人简介页面，包含以下元素：</p>
+
+                <ol>
+                    <li>使用语义化标签（header, main, footer）构建页面结构</li>
+                    <li>在header中添加你的姓名作为h1标题</li>
+                    <li>在main区域添加：
+                        <ul>
+                            <li>一个section包含简短的个人介绍（段落）</li>
+                            <li>一个section列出你的技能（无序列表）</li>
+                            <li>一个section包含你的教育经历（表格）</li>
+                        </ul>
+                    </li>
+                    <li>添加一个联系表单，包含姓名、邮箱和留言字段</li>
+                    <li>在footer中添加版权信息</li>
+                </ol>
+
+                <div class="example-code">
+                    <div class="code-header">
+                        <h4>练习模板代码</h4>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;我的个人简介&lt;/title&gt;
+  &lt;style&gt;
+    /* 在此添加CSS样式 */
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;!-- 姓名标题 --&gt;
+  &lt;/header&gt;
+  
+  &lt;main&gt;
+    &lt;section&gt;
+      &lt;h2&gt;关于我&lt;/h2&gt;
+      &lt;!-- 个人介绍 --&gt;
+    &lt;/section&gt;
+    
+    &lt;section&gt;
+      &lt;h2&gt;我的技能&lt;/h2&gt;
+      &lt;!-- 技能列表 --&gt;
+    &lt;/section&gt;
+    
+    &lt;section&gt;
+      &lt;h2&gt;教育经历&lt;/h2&gt;
+      &lt;!-- 教育经历表格 --&gt;
+    &lt;/section&gt;
+    
+    &lt;section&gt;
+      &lt;h2&gt;联系我&lt;/h2&gt;
+      &lt;!-- 联系表单 --&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  
+  &lt;footer&gt;
+    &lt;!-- 版权信息 --&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+
+                <p>完成后，将文件保存为 <code>index.html</code> 并在浏览器中打开查看效果。</p>
+            </div>
+        </div>
+
+        <footer>
+            <div class="container">
+                <p>Vue 3 新手教程 - HTML基础篇 | 使用语义化标签构建可访问的网页</p>
+                <p>© 2023 前端开发学习资源</p>
+            </div>
+        </footer>
+
+        <script src="../main.js"></script>
+</body>
+
+</html>

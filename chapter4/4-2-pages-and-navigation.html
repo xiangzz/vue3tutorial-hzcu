@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniApp 基础入门 - 第2节：页面与导航</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav>
+        <h2>UniApp 基础入门</h2>
+        <ul>
+            <li><a href="../../index.html">🏠 首页</a></li>
+            <li><a href="4-1-uniapp-intro.html">4.1 UniApp 简介</a></li>
+            <li><a href="#pages" class="active">4.2 页面与导航</a></li>
+            <li><a href="#navigation">4.3 导航配置</a></li>
+            <li><a href="#params">4.4 页面传参</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <div class="container">
+            <header>
+                <h1>页面与导航</h1>
+                <p>掌握 UniApp 页面系统和导航机制</p>
+            </header>
+
+            <section id="pages" class="card">
+                <h2>页面系统</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>页面基本概念</h3>
+                        <div class="demo-section">
+                            <h4>页面文件结构</h4>
+                            <p>每个页面都是一个 <code>.vue</code> 文件，包含：</p>
+                            <ul>
+                                <li><code>&lt;template&gt;</code> - 模板结构</li>
+                                <li><code>&lt;script&gt;</code> - 逻辑代码</li>
+                                <li><code>&lt;style&gt;</code> - 样式代码</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>页面生命周期</h4>
+                            <ul>
+                                <li><code>onLoad</code> - 页面加载</li>
+                                <li><code>onShow</code> - 页面显示</li>
+                                <li><code>onReady</code> - 页面初次渲染完成</li>
+                                <li><code>onHide</code> - 页面隐藏</li>
+                                <li><code>onUnload</code> - 页面卸载</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>页面基本结构</h4>
+                        <pre><code>&lt;!-- pages/index/index.vue --&gt;
+&lt;template&gt;
+  &lt;view class="container"&gt;
+    &lt;text&gt;{{ title }}&lt;/text&gt;
+    &lt;button @tap="goToDetail"&gt;跳转到详情页&lt;/button&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  data() {
+    return {
+      title: '首页'
+    }
+  },
+  onLoad(options) {
+    console.log('页面加载', options)
+  },
+  onShow() {
+    console.log('页面显示')
+  },
+  methods: {
+    goToDetail() {
+      uni.navigateTo({
+        url: '/pages/detail/detail?id=123'
+      })
+    }
+  }
+}
+&lt;/script&gt;
+
+&lt;style&gt;
+.container {
+  padding: 20px;
+}
+&lt;/style&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="tag-info">
+                    <h4>页面创建规范</h4>
+                    <ul>
+                        <li><strong>目录命名：</strong>使用小写字母，多个单词用中划线连接</li>
+                        <li><strong>文件命名：</strong>每个页面目录下必须有 <code>index.vue</code></li>
+                        <li><strong>路径规则：</strong>pages.json 中配置的路径必须与文件路径一致</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="navigation" class="card">
+                <h2>导航配置</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>pages.json 配置</h3>
+                        <div class="demo-section">
+                            <h4>全局配置</h4>
+                            <p>在 <code>pages.json</code> 中配置页面路由和导航栏</p>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>导航栏样式</h4>
+                            <ul>
+                                <li><code>navigationBarTitleText</code> - 导航栏标题</li>
+                                <li><code>navigationBarBackgroundColor</code> - 背景色</li>
+                                <li><code>navigationBarTextStyle</code> - 文字颜色</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>pages.json 示例</h4>
+                        <pre><code>{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "首页",
+        "navigationBarBackgroundColor": "#007AFF",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/detail/detail",
+      "style": {
+        "navigationBarTitleText": "详情页",
+        "enablePullDownRefresh": true
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "UniApp",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#007AFF",
+    "borderStyle": "black",
+    "backgroundColor": "#F8F8F8",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "static/home.png",
+        "selectedIconPath": "static/home-active.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "iconPath": "static/profile.png",
+        "selectedIconPath": "static/profile-active.png",
+        "text": "我的"
+      }
+    ]
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="comparison-box">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>配置项</th>
+                                <th>作用</th>
+                                <th>示例值</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>path</code></td>
+                                <td>页面路径</td>
+                                <td><code>"pages/index/index"</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>navigationBarTitleText</code></td>
+                                <td>导航栏标题</td>
+                                <td><code>"首页"</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>enablePullDownRefresh</code></td>
+                                <td>开启下拉刷新</td>
+                                <td><code>true/false</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>tabBar</code></td>
+                                <td>底部选项卡</td>
+                                <td>对象配置</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="params" class="card">
+                <h2>页面间传参</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>传参方式</h3>
+                        <div class="demo-section">
+                            <h4>1. URL 传参</h4>
+                            <p>通过 URL 查询参数传递简单数据</p>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>2. 全局数据</h4>
+                            <p>使用 Vuex 或 globalData 共享数据</p>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>3. 事件通信</h4>
+                            <p>使用事件总线进行组件间通信</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>传参示例</h4>
+                        <pre><code>// 页面A：发送参数
+methods: {
+  goToDetail() {
+    // 方式1：URL传参
+    uni.navigateTo({
+      url: `/pages/detail/detail?id=${this.userId}&name=${this.userName}`
+    })
+    
+    // 方式2：全局数据
+    getApp().globalData.userInfo = {
+      id: this.userId,
+      name: this.userName
+    }
+  }
+}
+
+// 页面B：接收参数
+export default {
+  data() {
+    return {
+      userId: '',
+      userName: ''
+    }
+  },
+  onLoad(options) {
+    // 接收URL参数
+    this.userId = options.id
+    this.userName = options.name
+    
+    // 接收全局数据
+    const globalData = getApp().globalData
+    if (globalData.userInfo) {
+      this.userInfo = globalData.userInfo
+    }
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>返回传参</h3>
+                        <div class="demo-section">
+                            <h4>使用事件通道</h4>
+                            <p>通过 <code>getOpenerEventChannel()</code> 实现页面间通信</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>事件通道示例</h4>
+                        <pre><code>// 页面A：监听返回数据
+methods: {
+  goToSelect() {
+    uni.navigateTo({
+      url: '/pages/select/select',
+      events: {
+        // 监听select页面返回的数据
+        acceptDataFromSelect: (data) => {
+          console.log('接收到的数据:', data)
+          this.selectedItem = data
+        }
+      },
+      success: (res) => {
+        // 通过eventChannel向被打开页面传送数据
+        res.eventChannel.emit('acceptDataFromOpenerPage', {
+          data: this.sourceData
+        })
+      }
+    })
+  }
+}
+
+// 页面B：发送返回数据
+onLoad() {
+  const eventChannel = this.getOpenerEventChannel()
+  
+  // 接收来自页面A的数据
+  eventChannel.on('acceptDataFromOpenerPage', (data) => {
+    console.log('页面A传来的数据:', data)
+  })
+  
+  // 返回数据给页面A
+  methods: {
+    confirmSelection() {
+      const eventChannel = this.getOpenerEventChannel()
+      eventChannel.emit('acceptDataFromSelect', {
+        id: 1,
+        name: '选中的项目'
+      })
+      uni.navigateBack()
+    }
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="practice">
+                    <h3>🎯 动手练习</h3>
+                    <ol>
+                        <li>创建两个新页面：列表页和详情页</li>
+                        <li>在 pages.json 中配置路由</li>
+                        <li>从列表页跳转到详情页，传递商品ID</li>
+                        <li>在详情页接收参数并显示对应商品信息</li>
+                        <li>实现返回列表页并刷新数据的功能</li>
+                    </ol>
+                </div>
+            </section>
+
+            <footer>
+                <p>上一节：<a href="4-1-uniapp-intro.html">UniApp 简介</a> | 下一节：<a href="4-3-components-basics.html">组件基础</a></p>
+                <p>&copy; 2024 UniApp 基础入门教程</p>
+            </footer>
+        </div>
+    </main>
+
+    <script src="../main.js"></script>
+</body>
+</html>

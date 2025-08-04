@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.9 数据库索引与性能优化</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; max-width: 800px; margin: auto; background-color: #f9f9f9; }
+        h1, h2 { color: #2c3e50; }
+        .code-block { background-color: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        .note { background-color: #e7f3ff; padding: 15px; border-left: 4px solid #2196F3; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <h1>5.9 数据库索引与性能优化</h1>
+
+    <h2>什么是数据库索引？</h2>
+    <p>索引是数据库中用于加速查询的数据结构，通过额外占用存储空间换取查询性能的提升。</p>
+
+    <h2>索引类型</h2>
+    <ul>
+        <li><strong>单字段索引</strong>：基于单个字段的索引</li>
+        <li><strong>组合索引</strong>：基于多个字段的联合索引</li>
+        <li><strong>唯一索引</strong>：保证字段值的唯一性</li>
+        <li><strong>地理位置索引</strong>：用于地理位置查询</li>
+        <li><strong>TTL索引</strong>：自动过期删除数据</li>
+    </ul>
+
+    <h2>创建索引</h2>
+    <h3>方法1：控制台创建</h3>
+    <ol>
+        <li>进入 uniCloud 控制台</li>
+        <li>选择对应集合</li>
+        <li>点击"索引"标签页</li>
+        <li>点击"添加索引"</li>
+        <li>配置索引字段和类型</li>
+    </ol>
+
+    <h3>方法2：代码创建</h3>
+    <div class="code-block">
+        // 创建索引文件：集合名.index.json
+        {
+            "IndexName": "idx_user_email",
+            "MgoKeySchema": {
+                "MgoIndexKeys": [
+                    {
+                        "Name": "email",
+                        "Direction": "1"
+                    }
+                ],
+                "MgoIsUnique": true
+            }
+        }
+    </div>
+
+    <h2>索引最佳实践</h2>
+    <div class="code-block">
+        // 用户表索引配置示例
+        {
+            "user_email_idx": {
+                "fields": {
+                    "email": 1
+                },
+                "unique": true
+            },
+            "user_status_created_idx": {
+                "fields": {
+                    "status": 1,
+                    "created_at": -1
+                }
+            },
+            "user_location_idx": {
+                "fields": {
+                    "location": "2dsphere"
+                }
+            }
+        }
+    </div>
+
+    <h2>查询优化建议</h2>
+    <ul>
+        <li>为经常查询的字段创建索引</li>
+        <li>为排序字段创建索引</li>
+        <li>组合索引字段顺序要匹配查询条件</li>
+        <li>避免过多的索引，影响写入性能</li>
+        <li>定期分析和优化慢查询</li>
+    </ul>
+
+    <h2>性能监控</h2>
+    <div class="code-block">
+        // 查询性能分析
+        const db = uniCloud.databaseForJQL()
+        
+        // 使用 explain 分析查询
+        const res = await db.collection('user')
+            .where('email == "test@example.com"')
+            .field('name, email')
+            .get({
+                getOptions: {
+                    explain: true
+                }
+            })
+        
+        console.log('查询计划:', res.data)
+    </div>
+
+    <h2>常见性能问题</h2>
+    <div class="note">
+        <strong>警告</strong>：
+        <ul>
+            <li>数据量大时未建索引会导致查询超时</li>
+            <li>正则表达式查询无法使用索引</li>
+            <li>$or 查询可能无法有效使用索引</li>
+            <li>排序字段未建索引会导致全表扫描</li>
+        </ul>
+    </div>
+
+    <h2>分页优化</h2>
+    <div class="code-block">
+        // 使用 last_id 优化深度分页
+        const loadMore = async (lastId) => {
+            const db = uniCloud.databaseForJQL()
+            const res = await db.collection('user')
+                .where(`_id > "${lastId}"`)
+                .orderBy('_id asc')
+                .limit(20)
+                .get()
+            return res.data
+        }
+    </div>
+
+    <h2>数据量预估</h2>
+    <table border="1" style="width:100%; border-collapse: collapse;">
+        <tr>
+            <th>数据量级</th>
+            <th>建议索引</th>
+            <th>注意事项</th>
+        </tr>
+        <tr>
+            <td>&lt; 1万条</td>
+            <td>主键索引</td>
+            <td>基本无需优化</td>
+        </tr>
+        <tr>
+            <td>1万 - 10万条</td>
+            <td>查询字段索引</td>
+            <td>关注查询条件字段</td>
+        </tr>
+        <tr>
+            <td>10万 - 100万条</td>
+            <td>组合索引</td>
+            <td>避免全表扫描</td>
+        </tr>
+        <tr>
+            <td>&gt; 100万条</td>
+            <td>分片索引</td>
+            <td>考虑分库分表</td>
+        </tr>
+    </table>
+</body>
+</html>

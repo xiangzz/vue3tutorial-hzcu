@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.8 openDB 标准表与最佳实践</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; max-width: 800px; margin: auto; background-color: #f9f9f9; }
+        h1, h2 { color: #2c3e50; }
+        .code-block { background-color: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        .note { background-color: #e7f3ff; padding: 15px; border-left: 4px solid #2196F3; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <h1>5.8 openDB 标准表与最佳实践</h1>
+
+    <h2>什么是 openDB？</h2>
+    <p>openDB 是一套开放的数据表设计规范，提供标准化的数据库表结构和初始化数据，促进插件生态发展。</p>
+
+    <h2>常用 openDB 标准表</h2>
+    <ul>
+        <li><strong>uni-id-users</strong>：用户表</li>
+        <li><strong>uni-id-roles</strong>：角色表</li>
+        <li><strong>uni-id-permissions</strong>：权限表</li>
+        <li><strong>opendb-city-china</strong>：中国城市数据</li>
+        <li><strong>opendb-banner</strong>：轮播图表</li>
+        <li><strong>opendb-news</strong>：新闻文章表</li>
+        <li><strong>opendb-mall</strong>：电商相关表</li>
+    </ul>
+
+    <h2>使用 openDB 标准表</h2>
+    <ol>
+        <li>进入 uniCloud 控制台</li>
+        <li>选择"云数据库" → "云数据库"</li>
+        <li>点击"新建表"</li>
+        <li>选择"使用 openDB 模板"</li>
+        <li>选择需要的标准表</li>
+        <li>点击"创建"，自动包含表结构和初始化数据</li>
+    </ol>
+
+    <h2>用户表标准结构</h2>
+    <div class="code-block">
+        // uni-id-users 表结构
+        {
+            "_id": "用户ID",
+            "username": "用户名",
+            "email": "邮箱",
+            "mobile": "手机号",
+            "password": "密码（加密）",
+            "nickname": "昵称",
+            "avatar": "头像URL",
+            "role": ["角色ID数组"],
+            "status": 0, // 0正常 1禁用 2审核中
+            "last_login_date": 1609459200000,
+            "last_login_ip": "最后登录IP"
+        }
+    </div>
+
+    <h2>扩展标准表</h2>
+    <p>在标准表基础上添加自定义字段：</p>
+    <div class="code-block">
+        // uni-id-users.schema.json 扩展
+        {
+            "bsonType": "object",
+            "properties": {
+                // 继承标准字段
+                ...标准字段定义,
+                
+                // 自定义扩展字段
+                "vip_level": {
+                    "bsonType": "int",
+                    "title": "VIP等级",
+                    "defaultValue": 0
+                },
+                "integral": {
+                    "bsonType": "int",
+                    "title": "积分",
+                    "defaultValue": 0
+                },
+                "inviter_uid": {
+                    "bsonType": "string",
+                    "title": "邀请人ID"
+                }
+            }
+        }
+    </div>
+
+    <h2>中国城市数据表</h2>
+    <div class="code-block">
+        // 使用 opendb-city-china 查询城市
+        const db = uniCloud.databaseForJQL()
+        
+        // 查询所有省份
+        const provinces = await db.collection('opendb-city-china')
+            .where('parent_code == ""')
+            .get()
+        
+        // 查询某省份下的城市
+        const cities = await db.collection('opendb-city-china')
+            .where('parent_code == "110000"')
+            .get()
+    </div>
+
+    <h2>最佳实践</h2>
+    <ul>
+        <li>优先使用 openDB 标准表，保证兼容性</li>
+        <li>不要修改标准表的表名和核心字段</li>
+        <li>在标准表基础上扩展自定义字段</li>
+        <li>利用标准表的初始化数据，避免重复造轮子</li>
+        <li>关注 openDB 更新，及时同步最新标准</li>
+    </ul>
+
+    <h2>自定义 openDB 贡献</h2>
+    <p>开发者可以向 openDB 项目贡献新的标准表：</p>
+    <ol>
+        <li>访问 <a href="https://gitee.com/dcloud/opendb" target="_blank">openDB Gitee 仓库</a></li>
+        <li>fork 项目并添加新的标准表定义</li>
+        <li>提交 Pull Request</li>
+        <li>审核通过后成为官方标准</li>
+    </ol>
+</body>
+</html>

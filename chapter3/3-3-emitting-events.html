@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 3 教程 - 监听子组件事件</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Vue 3 教程</h1>
+        <nav>
+            <a href="../index.html">目录</a>
+        </nav>
+    </header>
+    <main>
+        <h2>第三章：组件化开发</h2>
+        <h3>3.3 监听子组件事件</h3>
+        
+        <section>
+            <h4>使用 `v-on` 监听事件</h4>
+            <p>父组件可以通过 `v-on` (或 `@`) 来监听子组件实例触发的事件。子组件可以使用 `$emit` 方法来触发一个事件。</p>
+        </section>
+
+        <section>
+            <h4>事件示例</h4>
+            <p>下面的例子中，子组件有一个按钮，点击后会触发一个 `enlarge-text` 事件，父组件监听到这个事件后会增大字体大小。</p>
+            <div id="app">
+                <div :style="{ fontSize: postFontSize + 'em' }">
+                    <blog-post @enlarge-text="postFontSize += 0.1"></blog-post>
+                </div>
+            </div>
+
+            <script>
+                const app = Vue.createApp({
+                    data() {
+                        return {
+                            postFontSize: 1
+                        }
+                    }
+                });
+
+                app.component('blog-post', {
+                    emits: ['enlarge-text'],
+                    template: `<button @click="$emit('enlarge-text')">Enlarge text</button>`
+                });
+
+                app.mount('#app');
+            </script>
+        </section>
+
+    </main>
+</body>
+</html>

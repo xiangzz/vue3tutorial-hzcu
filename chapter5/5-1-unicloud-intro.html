@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.1 uniCloud 基础概念与服务空间创建</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; max-width: 800px; margin: auto; background-color: #f9f9f9; }
+        h1, h2 { color: #2c3e50; }
+        .code-block { background-color: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        .note { background-color: #e7f3ff; padding: 15px; border-left: 4px solid #2196F3; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <h1>5.1 uniCloud 基础概念与服务空间创建</h1>
+
+    <h2>什么是 uniCloud？</h2>
+    <p>uniCloud 是 DCloud 提供的云端一体化开发平台，它将前端开发与云端服务无缝集成，让开发者无需关心服务器运维，专注于业务逻辑开发。</p>
+
+    <h2>核心概念</h2>
+    <ul>
+        <li><strong>服务空间</strong>：uniCloud 的运行环境，包含数据库、云函数、存储等资源</li>
+        <li><strong>云数据库</strong>：基于 MongoDB 的 JSON 文档型数据库</li>
+        <li><strong>云函数</strong>：运行在云端的无服务器函数</li>
+        <li><strong>clientDB</strong>：前端直接操作数据库的能力</li>
+    </ul>
+
+    <h2>创建服务空间</h2>
+    <ol>
+        <li>登录 <a href="https://unicloud.dcloud.net.cn" target="_blank">uniCloud 控制台</a></li>
+        <li>点击"创建服务空间"</li>
+        <li>选择云厂商（阿里云、腾讯云、支付宝云）</li>
+        <li>填写服务空间名称</li>
+        <li>完成创建</li>
+    </ol>
+
+    <div class="note">
+        <strong>提示</strong>：每个服务空间都有唯一的 spaceId，在代码中通过 uniCloud.init 进行初始化。
+    </div>
+
+    <h2>HBuilderX 项目配置</h2>
+    <p>在 HBuilderX 中创建 uni-app 项目时勾选 uniCloud：</p>
+    <div class="code-block">
+        1. 文件 → 新建 → 项目 → uni-app
+        2. 勾选"启用 uniCloud"
+        3. 选择之前创建的服务空间
+    </div>
+
+    <h2>初始化 uniCloud</h2>
+    <div class="code-block">
+        // main.js
+        import { createSSRApp } from 'vue'
+        import App from './App.vue'
+
+        export function createApp() {
+            const app = createSSRApp(App)
+            return {
+                app
+            }
+        }
+
+        // uniCloud 会自动初始化，无需手动配置
+    </div>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniApp 基础入门 - 第3节：组件基础</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav>
+        <h2>UniApp 基础入门</h2>
+        <ul>
+            <li><a href="../../index.html">🏠 首页</a></li>
+            <li><a href="4-2-pages-and-navigation.html">4.2 页面与导航</a></li>
+            <li><a href="#component-intro" class="active">4.3 组件基础</a></li>
+            <li><a href="#props-events">4.4 Props 与事件</a></li>
+            <li><a href="#slots">4.5 插槽机制</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <div class="container">
+            <header>
+                <h1>组件基础</h1>
+                <p>学习 UniApp 组件化开发的核心概念</p>
+            </header>
+
+            <section id="component-intro" class="card">
+                <h2>组件系统介绍</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>什么是组件？</h3>
+                        <div class="demo-section">
+                            <h4>组件的特点</h4>
+                            <ul>
+                                <li>可复用的 Vue 实例</li>
+                                <li>封装 HTML、CSS、JavaScript</li>
+                                <li>提高代码复用性和可维护性</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>组件分类</h4>
+                            <ul>
+                                <li><strong>内置组件：</strong>view、text、button 等</li>
+                                <li><strong>自定义组件：</strong>开发者创建的组件</li>
+                                <li><strong>第三方组件：</strong>uni-ui、uView 等</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>组件基本结构</h4>
+                        <pre><code>&lt;!-- components/my-button/my-button.vue --&gt;
+&lt;template&gt;
+  &lt;view class="my-button" @tap="handleClick"&gt;
+    &lt;text&gt;{{ buttonText }}&lt;/text&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  name: 'MyButton',
+  props: {
+    buttonText: {
+      type: String,
+      default: '按钮'
+    }
+  },
+  methods: {
+    handleClick() {
+      this.$emit('click')
+    }
+  }
+}
+&lt;/script&gt;
+
+&lt;style scoped&gt;
+.my-button {
+  padding: 10px 20px;
+  background-color: #007AFF;
+  color: white;
+  border-radius: 5px;
+  text-align: center;
+}
+&lt;/style&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="tag-info">
+                    <h4>组件命名规范</h4>
+                    <ul>
+                        <li><strong>文件名：</strong>使用 kebab-case（短横线命名）</li>
+                        <li><strong>组件名：</strong>使用 PascalCase（帕斯卡命名）</li>
+                        <li><strong>目录结构：</strong>组件名/组件名.vue</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="props-events" class="card">
+                <h2>Props 与事件</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>Props 传值</h3>
+                        <div class="demo-section">
+                            <h4>父传子：Props</h4>
+                            <p>父组件通过 props 向子组件传递数据</p>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>子传父：事件</h4>
+                            <p>子组件通过 $emit 触发父组件事件</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>父组件使用子组件</h4>
+                        <pre><code>&lt;!-- pages/index/index.vue --&gt;
+&lt;template&gt;
+  &lt;view class="container"&gt;
+    &lt;!-- 使用自定义组件 --&gt;
+    &lt;user-card 
+      :user-info="userInfo"
+      @card-click="handleCardClick"
+      @follow-user="handleFollow"
+    /&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+import UserCard from '@/components/user-card/user-card.vue'
+
+export default {
+  components: {
+    UserCard
+  },
+  data() {
+    return {
+      userInfo: {
+        id: 1,
+        name: '张三',
+        avatar: '/static/avatar.jpg',
+        followCount: 100
+      }
+    }
+  },
+  methods: {
+    handleCardClick(user) {
+      console.log('点击了用户卡片', user)
+    },
+    handleFollow(userId) {
+      console.log('关注用户', userId)
+      this.userInfo.followCount++
+    }
+  }
+}
+&lt;/script&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>子组件实现</h3>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>子组件 user-card.vue</h4>
+                        <pre><code>&lt;!-- components/user-card/user-card.vue --&gt;
+&lt;template&gt;
+  &lt;view class="user-card" @tap="handleCardClick"&gt;
+    &lt;image class="avatar" :src="userInfo.avatar" /&gt;
+    &lt;view class="info"&gt;
+      &lt;text class="name"&gt;{{ userInfo.name }}&lt;/text&gt;
+      &lt;text class="count"&gt;关注 {{ userInfo.followCount }}&lt;/text&gt;
+    &lt;/view&gt;
+    &lt;button class="follow-btn" @tap.stop="handleFollow"&gt;
+      {{ isFollowed ? '已关注' : '关注' }}
+    &lt;/button&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  name: 'UserCard',
+  props: {
+    userInfo: {
+      type: Object,
+      required: true,
+      validator(value) {
+        return value.id && value.name
+      }
+    }
+  },
+  data() {
+    return {
+      isFollowed: false
+    }
+  },
+  methods: {
+    handleCardClick() {
+      this.$emit('card-click', this.userInfo)
+    },
+    handleFollow() {
+      this.isFollowed = !this.isFollowed
+      this.$emit('follow-user', this.userInfo.id)
+    }
+  }
+}
+&lt;/script&gt;
+
+&lt;style scoped&gt;
+.user-card {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin-right: 15px;
+}
+.info {
+  flex: 1;
+}
+.name {
+  font-size: 18px;
+  font-weight: bold;
+  display: block;
+}
+.count {
+  font-size: 14px;
+  color: #999;
+}
+.follow-btn {
+  padding: 5px 15px;
+  background: #007AFF;
+  color: white;
+  border-radius: 15px;
+  font-size: 14px;
+}
+&lt;/style&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="comparison-box">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>传值方式</th>
+                                <th>方向</th>
+                                <th>使用场景</th>
+                                <th>示例</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Props</td>
+                                <td>父 → 子</td>
+                                <td>父组件向子组件传递数据</td>
+                                <td><code>:title="pageTitle"</code></td>
+                            </tr>
+                            <tr>
+                                <td>$emit</td>
+                                <td>子 → 父</td>
+                                <td>子组件触发父组件方法</td>
+                                <td><code>@click="$emit('click')"</code></td>
+                            </tr>
+                            <tr>
+                                <td>v-model</td>
+                                <td>双向</td>
+                                <td>表单组件双向绑定</td>
+                                <td><code>v-model="inputValue"</code></td>
+                            </tr>
+                            <tr>
+                                <td>.sync</td>
+                                <td>双向</td>
+                                <td>简化 prop 双向绑定</td>
+                                <td><code>:title.sync="title"</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="slots" class="card">
+                <h2>插槽机制</h2>
+                
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>插槽类型</h3>
+                        <div class="demo-section">
+                            <h4>1. 默认插槽</h4>
+                            <p>最基本的插槽，用于插入内容</p>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>2. 具名插槽</h4>
+                            <p>多个插槽，通过 name 区分</p>
+                        </div>
+                        
+                        <div class="demo-section">
+                            <h4>3. 作用域插槽</h4>
+                            <p>子组件向插槽传递数据</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>卡片组件示例</h4>
+                        <pre><code>&lt;!-- components/card/card.vue --&gt;
+&lt;template&gt;
+  &lt;view class="card"&gt;
+    &lt;!-- 具名插槽：标题 --&gt;
+    &lt;view class="card-header" v-if="$slots.header"&gt;
+      &lt;slot name="header"&gt;&lt;/slot&gt;
+    &lt;/view&gt;
+    
+    &lt;!-- 默认插槽：内容 --&gt;
+    &lt;view class="card-body"&gt;
+      &lt;slot&gt;&lt;/slot&gt;
+    &lt;/view&gt;
+    
+    &lt;!-- 作用域插槽：底部操作 --&gt;
+    &lt;view class="card-footer" v-if="$slots.footer"&gt;
+      &lt;slot name="footer" :item="itemData" :index="index"&gt;&lt;/slot&gt;
+    &lt;/view&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  name: 'Card',
+  data() {
+    return {
+      itemData: { title: '卡片标题', content: '卡片内容' },
+      index: 0
+    }
+  }
+}
+&lt;/script&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>使用插槽</h3>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>父组件使用插槽</h4>
+                        <pre><code>&lt;!-- pages/index/index.vue --&gt;
+&lt;template&gt;
+  &lt;view class="container"&gt;
+    &lt;card&gt;
+      &lt;!-- 默认插槽内容 --&gt;
+      &lt;view&gt;
+        &lt;text&gt;这是卡片的主要内容&lt;/text&gt;
+      &lt;/view&gt;
+      
+      &lt;!-- 具名插槽：标题 --&gt;
+      &lt;template #header&gt;
+        &lt;view class="custom-header"&gt;
+          &lt;text&gt;自定义标题&lt;/text&gt;
+        &lt;/view&gt;
+      &lt;/template&gt;
+      
+      &lt;!-- 作用域插槽：底部操作 --&gt;
+      &lt;template #footer="{ item, index }"&gt;
+        &lt;view class="card-actions"&gt;
+          &lt;button @tap="editItem(item)"&gt;编辑&lt;/button&gt;
+          &lt;button @tap="deleteItem(index)"&gt;删除&lt;/button&gt;
+        &lt;/view&gt;
+      &lt;/template&gt;
+    &lt;/card&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+import Card from '@/components/card/card.vue'
+
+export default {
+  components: {
+    Card
+  },
+  methods: {
+    editItem(item) {
+      console.log('编辑项目', item)
+    },
+    deleteItem(index) {
+      console.log('删除项目', index)
+    }
+  }
+}
+&lt;/script&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="example-container">
+                    <div class="example-output">
+                        <h3>列表组件实战</h3>
+                        <div class="demo-section">
+                            <h4>可复用的列表组件</h4>
+                            <p>创建一个通用的列表组件，支持自定义渲染</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-code">
+                        <h4>列表组件实现</h4>
+                        <pre><code>&lt;!-- components/list/list.vue --&gt;
+&lt;template&gt;
+  &lt;view class="list-container"&gt;
+    &lt;view 
+      class="list-item" 
+      v-for="(item, index) in list" 
+      :key="item.id"
+      @tap="handleItemClick(item)"
+    &gt;
+      &lt;slot :item="item" :index="index"&gt;
+        &lt;!-- 默认渲染 --&gt;
+        &lt;text&gt;{{ item.name }}&lt;/text&gt;
+      &lt;/slot&gt;
+    &lt;/view&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  name: 'List',
+  props: {
+    list: {
+      type: Array,
+      default: () => []
+    }
+  },
+  methods: {
+    handleItemClick(item) {
+      this.$emit('item-click', item)
+    }
+  }
+}
+&lt;/script&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="practice">
+                    <h3>🎯 动手练习</h3>
+                    <ol>
+                        <li>创建一个商品卡片组件，包含图片、标题、价格</li>
+                        <li>使用 props 接收商品数据</li>
+                        <li>添加点击事件，点击时跳转到商品详情</li>
+                        <li>使用插槽自定义卡片内容</li>
+                        <li>创建商品列表组件，复用商品卡片</li>
+                    </ol>
+                </div>
+            </section>
+
+            <footer>
+                <p>上一节：<a href="4-2-pages-and-navigation.html">页面与导航</a> | 下一节：<a href="4-4-styling-layout.html">样式与布局</a></p>
+                <p>&copy; 2024 UniApp 基础入门教程</p>
+            </footer>
+        </div>
+    </main>
+
+    <script src="../main.js"></script>
+</body>
+</html>
